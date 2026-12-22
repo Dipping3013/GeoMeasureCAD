@@ -1,8 +1,9 @@
+html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>GeoMeasure CAD</title>
     <style>
         /* ==================== DESIGN TOKENS & RESET ==================== */
@@ -168,7 +169,7 @@
         /* ==================== MAIN WORKSPACE ==================== */
         .workspace { flex: 1; display: flex; min-height: 0; overflow: hidden; position: relative; }
 
-        /* Compact left tool rail (fits laptops without scrolling) */
+        /* Compact left tool rail */
         .tool-rail {
             width: 96px;
             background: var(--bg-panel);
@@ -182,8 +183,8 @@
 
         .rail-btn {
             width: 100%;
-            height: 26px;
-            min-height: 26px;
+            height: 25px;
+            min-height: 25px;
             border-radius: 5px;
             display: flex; flex-direction: row; align-items: center; justify-content: flex-start;
             gap: 6px;
@@ -192,14 +193,13 @@
             padding: 0 7px;
             flex-shrink: 0;
         }
-        .rail-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+        .rail-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
         .rail-btn span { font-size: 10.5px; font-weight: 600; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .rail-btn:hover { background: rgba(148, 163, 184, 0.11); color: var(--text-main); }
         .rail-btn.active { background: var(--accent-strong); color: #fff; border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 1px 6px rgba(2, 132, 199, 0.35); }
         .rail-btn.active-cal { background: var(--amber-strong); color: #fff; border-color: rgba(251, 191, 36, 0.55); }
         .rail-btn.active-rot { background: #7c3aed; color: #fff; border-color: rgba(167, 139, 250, 0.55); }
         .rail-btn.active-annot { background: #be185d; color: #fff; border-color: rgba(244, 114, 182, 0.55); }
-        .rail-btn.active-tmpl { background: #047857; color: #fff; border-color: rgba(16, 185, 129, 0.55); }
         .rail-sep { width: 100%; height: 1px; background: var(--border); margin: 2px 0; flex-shrink: 0; opacity: 0.85; }
 
         .canvas-stage {
@@ -295,7 +295,7 @@
 
         /* ==================== RIGHT SIDEBAR ==================== */
         .sidebar {
-            width: 356px;
+            width: 358px;
             background: var(--bg-panel);
             border-left: 1px solid var(--border);
             display: flex; flex-direction: column;
@@ -362,7 +362,7 @@
 
         .cal-body { margin-top: 8px; }
         .cal-summary { margin-top: 5px; font-family: var(--font-mono); font-size: 10.5px; color: var(--amber); display: flex; justify-content: space-between; }
-        .cal-grid { display: grid; grid-template-columns: 1fr 78px; gap: 7px; margin-bottom: 7px; }
+        .cal-grid { display: grid; grid-template-columns: 1fr 90px; gap: 7px; margin-bottom: 7px; }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
         .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
         .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
@@ -467,6 +467,24 @@
         .sum-card .sum-lbl { font-size: 9px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.04em; }
         .sum-card .sum-val { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--accent); }
 
+        .stats-box {
+            padding: 6px 10px;
+            background: rgba(11, 17, 32, 0.72);
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex; flex-direction: column; gap: 4px;
+        }
+        .stats-row {
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: 5px;
+            padding: 4px 7px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+        .stats-row strong { color: var(--text-main); }
+
         .item-list { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
         .empty-list { text-align: center; padding: 18px 12px; color: var(--text-dim); font-size: 11.5px; line-height: 1.5; }
 
@@ -481,14 +499,16 @@
         .item-card:hover { border-color: #475569; }
         .item-card.selected { border-color: var(--accent); background: rgba(56, 189, 248, 0.08); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3); }
         .item-card.is-hidden { opacity: 0.46; }
+        .item-card.is-locked { border-color: rgba(245, 158, 11, 0.45); }
 
-        .item-top { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; }
+        .item-top { display: flex; align-items: center; gap: 4px; margin-bottom: 3px; }
         .item-color { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); padding: 0; background: transparent; cursor: pointer; flex-shrink: 0; }
         .item-name { flex: 1; min-width: 0; background: transparent; border: 1px solid transparent; border-radius: 4px; padding: 1px 4px; color: var(--text-main); font-size: 11.5px; font-weight: 600; outline: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .item-name:focus { background: var(--bg-input); border-color: var(--accent); }
 
-        .icon-btn { width: 22px; height: 22px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); flex-shrink: 0; }
+        .icon-btn { width: 21px; height: 21px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); flex-shrink: 0; }
         .icon-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+        .icon-btn.locked-on { color: #fbbf24; background: rgba(245, 158, 11, 0.14); }
         .icon-btn.del:hover { background: var(--danger-bg); color: #f87171; }
 
         .meas-val-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding-left: 19px; }
@@ -501,7 +521,6 @@
         .chip-btn:hover { border-color: var(--accent); color: var(--text-main); }
         .chip-btn.active { background: var(--accent-strong); border-color: var(--accent); color: #fff; }
         .chip-btn.active-em { background: #047857; border-color: var(--emerald); color: #fff; }
-        .chip-btn.active-pk { background: #be185d; border-color: var(--pink); color: #fff; }
 
         .drawer-25d {
             margin-top: 6px; padding: 6px 7px; margin-left: 19px;
@@ -577,7 +596,7 @@
         @media (max-height: 580px) {
             .tool-rail { padding: 3px 4px; gap: 1px; }
             .rail-btn { height: 22px; min-height: 22px; gap: 5px; }
-            .rail-btn svg { width: 13px; height: 13px; }
+            .rail-btn svg { width: 12px; height: 12px; }
             .rail-btn span { font-size: 9.5px; }
             .rail-sep { margin: 1px 0; }
         }
@@ -590,17 +609,17 @@
             .sidebar {
                 position: absolute;
                 top: 0; right: 0; bottom: 0;
-                width: min(356px, 88vw);
+                width: min(358px, 88vw);
                 box-shadow: -12px 0 36px rgba(0, 0, 0, 0.65);
                 z-index: 35;
             }
             .sidebar.collapsed {
-                width: min(356px, 88vw) !important;
+                width: min(358px, 88vw) !important;
                 transform: translateX(100%);
                 border-left: 1px solid var(--border);
             }
             .hint-pill { max-width: calc(100% - 24px); font-size: 10.5px; }
-            .mag-frame { width: 112px; height: 112px; }
+            .mag-frame { width: 108px; height: 108px; }
             .toast-wrap { left: 52px; }
             .status-chip { display: none; }
         }
@@ -684,6 +703,10 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><line x1="5" y1="19" x2="19" y2="5"/></svg>
                     <span>Circle</span>
                 </button>
+                <button class="rail-btn" data-tool="arc" title="3-Point Arc / Arc Length (A)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18A10 10 0 0 1 20 18"/><circle cx="4" cy="18" r="1.6" fill="currentColor"/><circle cx="12" cy="8" r="1.6" fill="currentColor"/><circle cx="20" cy="18" r="1.6" fill="currentColor"/></svg>
+                    <span>Arc</span>
+                </button>
                 <button class="rail-btn" data-tool="angle" title="3-Point Angle (W)">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19h16"/><path d="M4 19 15 5"/><path d="M11 19a7 7 0 0 0-2.6-5.4"/></svg>
                     <span>Angle</span>
@@ -718,6 +741,10 @@
                 <button class="rail-btn" data-tool="perspective" title="4-Point Perspective Rectify (E)">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 4 18 4 21 20 3 20"/><line x1="8" y1="10" x2="16" y2="10" opacity="0.5"/><line x1="5" y1="15" x2="19" y2="15" opacity="0.5"/></svg>
                     <span>Rectify</span>
+                </button>
+                <button class="rail-btn" data-tool="crop" title="Crop Image (X)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+                    <span>Crop</span>
                 </button>
 
                 <div class="rail-sep"></div>
@@ -810,7 +837,10 @@
                                     <span>Calibration</span>
                                     <span id="cal-chev" class="chev">▾</span>
                                 </h2>
-                                <span id="cal-badge" class="badge warn">Not calibrated</span>
+                                <div style="display:flex;align-items:center;gap:4px;">
+                                    <button id="btn-cal-lock" class="icon-btn" title="Lock/unlock calibration" style="width:20px;height:20px;"></button>
+                                    <span id="cal-badge" class="badge warn">Not calibrated</span>
+                                </div>
                             </div>
                             <div id="cal-summary-line" class="cal-summary hidden">
                                 <span id="cal-sum-ref">—</span>
@@ -829,9 +859,16 @@
                                             <option value="cm">cm</option>
                                             <option value="m">m</option>
                                             <option value="in">in</option>
+                                            <option value="ft">ft</option>
+                                            <option value="u">u (dim.less)</option>
                                             <option value="px">px</option>
+                                            <option value="custom">Custom…</option>
                                         </select>
                                     </div>
+                                </div>
+                                <div id="cal-custom-row" class="ctrl-row hidden" style="margin-top:0;margin-bottom:7px;">
+                                    <span>Custom unit</span>
+                                    <input id="cal-custom-unit" type="text" maxlength="10" value="units" class="field field-sm" style="width:90px;" placeholder="e.g. µm">
                                 </div>
                                 <div class="row">
                                     <button id="btn-apply-cal" class="btn btn-amber" style="flex:1;">Apply (Enter)</button>
@@ -870,6 +907,8 @@
                             <div class="sum-card hidden" id="sum-vol-card"><div class="sum-lbl">Σ Volume</div><div id="sum-vol-val" class="sum-val" style="color:#34d399;">—</div></div>
                             <div class="sum-card hidden" id="sum-mass-card"><div class="sum-lbl">Σ Weight</div><div id="sum-mass-val" class="sum-val" style="color:#34d399;">—</div></div>
                         </div>
+
+                        <div id="stats-box" class="stats-box hidden"></div>
 
                         <div id="meas-list" class="item-list"></div>
                     </div>
@@ -1005,7 +1044,7 @@
                     </div>
                 </div>
 
-                <!-- TAB 4: IMAGE (ROTATE, PERSPECTIVE & FILTERS) -->
+                <!-- TAB 4: IMAGE (ROTATE, CROP, FLIP, PERSPECTIVE & FILTERS) -->
                 <div id="pane-img" class="tab-pane hidden">
                     <div class="tab-scroll">
                         <section class="panel-sec">
@@ -1024,6 +1063,11 @@
                                 <button id="btn-rot-0">0°</button>
                                 <button id="btn-rot-p05">+0.5°</button>
                                 <button id="btn-rot-p90">↻ 90°</button>
+                            </div>
+                            <div class="grid-3" style="margin-top:8px;">
+                                <button id="btn-crop-tool" class="btn btn-sm">Crop (X)</button>
+                                <button id="btn-flip-h" class="btn btn-sm">Flip H</button>
+                                <button id="btn-flip-v" class="btn btn-sm">Flip V</button>
                             </div>
                             <div class="row" style="margin-top:8px;">
                                 <button id="btn-persp-start" class="btn btn-violet" style="flex:1;">4-Pt Perspective Rectify</button>
@@ -1222,6 +1266,8 @@
                     <select id="persp-unit" class="field">
                         <option value="mm" selected>mm</option><option value="cm">cm</option>
                         <option value="m">m</option><option value="in">in</option>
+                        <option value="ft">ft</option><option value="u">u</option>
+                        <option value="custom">Custom</option>
                     </select>
                 </div>
             </div>
@@ -1275,6 +1321,8 @@
             const STR = {
                 newImg: 'New',
                 editBtn: 'Edit text',
+                dupBtn: 'Duplicate (Ctrl+D)',
+                lockBtn: 'Lock / Unlock',
                 osnap: 'OSnap',
                 calDone: 'Calibrated',
                 calNone: 'Not calibrated',
@@ -1296,13 +1344,13 @@
                 replaceTitle: 'Replace current image?',
                 replaceText: 'You already have measurements, drawings, gauges, or notes. Replacing will discard them.',
                 replaceBase: 'Replace',
-                clearMeasTitle: 'Delete all measurements?',
-                clearMeasText: 'Calibration, drawings, and notes will be kept.',
-                clearAllBtn: 'Delete all',
-                clearAnnotTitle: 'Delete all drawings & text notes?',
-                clearAnnotText: 'Your text field notes and measurements will be kept.',
-                clearTmplTitle: 'Delete all gauges & patterns?',
-                clearTmplText: 'Measurements and drawings will be kept.',
+                clearMeasTitle: 'Delete unlocked measurements?',
+                clearMeasText: 'Calibration, locked items, drawings, and notes will be kept.',
+                clearAllBtn: 'Delete',
+                clearAnnotTitle: 'Delete unlocked drawings & text notes?',
+                clearAnnotText: 'Your text field notes, locked items, and measurements will be kept.',
+                clearTmplTitle: 'Delete unlocked gauges & patterns?',
+                clearTmplText: 'Locked gauges, measurements, and drawings will be kept.',
                 removeImgTitle: 'Remove current image?',
                 removeImgText: 'All unsaved measurements, drawings, gauges, and notes will be discarded.',
                 heightLbl: 'Height',
@@ -1352,7 +1400,7 @@
             };
             const tr = k => STR[k] || k;
 
-            // Image version bank (maps imgId -> { img, dataUrl, w, h }) so Undo/Redo covers perspective rectification
+            // Image version bank (maps imgId -> { img, dataUrl, w, h }) so Undo/Redo covers perspective, crop & flip
             const imageBank = new Map();
             let perspOrigSnap = null;
             let perspOrigImgId = null;
@@ -1442,8 +1490,8 @@
                 gridExport: false,
 
                 // Project data
-                origin: null, // { x, y } or null
-                calibration: { p1: null, p2: null, refLength: 100, unit: 'mm', pxPerUnit: null },
+                origin: null,
+                calibration: { p1: null, p2: null, refLength: 100, unit: 'mm', customUnit: 'units', pxPerUnit: null, locked: false },
                 measurements: [],
                 annotations: [],
                 templates: [],
@@ -1451,21 +1499,27 @@
 
                 // Undo / Redo stacks
                 undoStack: [],
-                redoStack: []
+                redoStack: [],
+                isDirty: false
             };
 
             // Label & text hit-test bounds map (cleared before drawing every frame!)
             const labelBounds = new Map();
-            // Pending modal callbacks
             let pendingConfirmFn = null;
             let pendingTextFn = null;
             let pendingPerspPts = null;
-            // Live rotation drag tracking
             let rotSliderSnap = null;
-            // Pinch-zoom tracking
-            const activeTouches = new Map();
+
+            // Touch & pinch-zoom tracking
+            let lastTouchActive = false;
+            let isTouchAiming = false;
+            let touchAimPos = null;
             let pinchLastDist = 0;
             let pinchLastMid = null;
+            let lastTapTime = 0;
+            let lastTapPos = null;
+            let oneFingerDownPos = null;
+            let oneFingerMoved = false;
 
             // -----------------------------------------------------------------
             // 3. DOM REFERENCES
@@ -1506,6 +1560,7 @@
             const dragOverlay = $('drag-overlay');
 
             const calHeaderToggle = $('cal-header-toggle');
+            const btnCalLock = $('btn-cal-lock');
             const calChev = $('cal-chev');
             const calSummaryLine = $('cal-summary-line');
             const calSumRef = $('cal-sum-ref');
@@ -1514,6 +1569,8 @@
             const calBadge = $('cal-badge');
             const calLength = $('cal-length');
             const calUnit = $('cal-unit');
+            const calCustomRow = $('cal-custom-row');
+            const calCustomUnit = $('cal-custom-unit');
             const chkShowRef = $('chk-show-ref');
             const scaleBox = $('scale-box');
             const scaleVal = $('scale-val');
@@ -1532,6 +1589,7 @@
             const sumVolVal = $('sum-vol-val');
             const sumMassCard = $('sum-mass-card');
             const sumMassVal = $('sum-mass-val');
+            const statsBox = $('stats-box');
 
             const annotListEl = $('annot-list');
             const annotCountEl = $('annot-count');
@@ -1679,7 +1737,7 @@
                     el.style.opacity = '0';
                     el.style.transform = 'translateY(6px)';
                     setTimeout(() => el.remove(), 260);
-                }, 2700);
+                }, 2600);
             }
 
             function openConfirm(title, text, okLabel, onOk) {
@@ -1721,8 +1779,13 @@
                 return !!(state.calibration.pxPerUnit && state.calibration.unit !== 'px');
             }
 
+            function getUnitLabel(unitVal, customVal) {
+                if (unitVal === 'custom') return (customVal || 'u').trim() || 'u';
+                return unitVal || 'px';
+            }
+
             function getUnit() {
-                return isCalibrated() ? state.calibration.unit : 'px';
+                return isCalibrated() ? getUnitLabel(state.calibration.unit, state.calibration.customUnit) : 'px';
             }
 
             function pxToUnit(px) {
@@ -1762,6 +1825,14 @@
                 return parts.length ? parts.join(' ') : 'none';
             }
 
+            function isObjLocked(kind, id) {
+                if (kind === 'cal') return !!state.calibration.locked;
+                if (kind === 'meas') return !!(state.measurements.find(x => x.id === id)?.locked);
+                if (kind === 'annot') return !!(state.annotations.find(x => x.id === id)?.locked);
+                if (kind === 'tmpl') return !!(state.templates.find(x => x.id === id)?.locked);
+                return false;
+            }
+
             // -----------------------------------------------------------------
             // 5. HISTORY (UNDO / REDO WITH IMAGE BANK SUPPORT)
             // -----------------------------------------------------------------
@@ -1783,6 +1854,7 @@
                 state.undoStack.push(snap !== null ? snap : snapshot());
                 if (state.undoStack.length > MAX_HISTORY) state.undoStack.shift();
                 state.redoStack = [];
+                state.isDirty = true;
                 updateHistoryBtns();
             }
 
@@ -1800,22 +1872,20 @@
                 const oldW = state.imgW, oldH = state.imgH;
                 state.rotDeg = d.rotDeg || 0;
                 state.origin = d.origin || null;
-                state.calibration = d.calibration || { p1: null, p2: null, refLength: 100, unit: 'mm', pxPerUnit: null };
+                state.calibration = d.calibration || { p1: null, p2: null, refLength: 100, unit: 'mm', customUnit: 'units', pxPerUnit: null, locked: false };
                 state.measurements = d.measurements || [];
                 state.annotations = d.annotations || [];
                 state.templates = d.templates || [];
                 state.notes = d.notes || '';
                 state.colorIndex = d.colorIndex || 0;
 
-                if (imgChanged || Math.abs(oldW - state.imgW) > 0 || true) {
-                    rebuildRotatedCanvas(state.rotDeg, false);
-                }
-                if (imgChanged && oldW > 0 && oldH > 0) {
-                    fitImageToCanvas();
-                }
+                rebuildRotatedCanvas(state.rotDeg, false);
+                if (imgChanged && oldW > 0 && oldH > 0) fitImageToCanvas();
 
                 calLength.value = String(state.calibration.refLength);
                 calUnit.value = state.calibration.unit;
+                calCustomUnit.value = state.calibration.customUnit || 'units';
+                calCustomRow.classList.toggle('hidden', state.calibration.unit !== 'custom');
                 projectNotes.value = state.notes;
                 syncRotUI();
                 syncPerspUndoBtn();
@@ -1877,20 +1947,18 @@
 
             function isSnapTool(t) {
                 return [
-                    'calibrate', 'distance', 'diameter', 'angle', 'angle4', 'perp',
+                    'calibrate', 'distance', 'diameter', 'arc', 'angle', 'angle4', 'perp',
                     'polygon', 'path', 'straighten', 'annot_line', 'annot_arrow',
                     'annot_callout', 'annot_poly', 'tmpl_offset', 'tmpl_linear',
                     'tmpl_divide', 'tmpl_line'
                 ].includes(t);
             }
 
-            // Default length for new Line Gauges (respects user input or falls back to unit-appropriate value)
             function getDefaultLineLen() {
                 if (state.tmplLineDefLen !== null && state.tmplLineDefLen > 0) return state.tmplLineDefLen;
                 return isCalibrated() ? 50 : 150;
             }
 
-            // Computes exact pixel start/end endpoints and unit direction vector for a fixed-length Line Gauge
             function getFixedLineGeom(t) {
                 const lenPx = unitToPx(Math.max(0.01, t.length));
                 const rad = (t.rotDeg || 0) * Math.PI / 180;
@@ -1916,7 +1984,7 @@
 
             function findObjectSnap(pt, excludeHandle = null) {
                 if (!state.osnap || state.isCtrlPressed || !state.baseImg) return null;
-                const tol = 12 / state.zoom;
+                const tol = (lastTouchActive ? 20 : 12) / state.zoom;
                 let best = null, bestD = tol;
 
                 const consider = (x, y, kind) => {
@@ -1937,8 +2005,8 @@
                         if (excludeHandle && excludeHandle.kind === 'meas' && excludeHandle.id === m.id && excludeHandle.index === idx) return;
                         consider(p.x, p.y, 'pt');
                     });
-                    if (m.type === 'diameter') {
-                        const c = getCircleData(m);
+                    if (m.type === 'diameter' || m.type === 'arc') {
+                        const c = m.type === 'arc' ? getArcData(m.points[0], m.points[1], m.points[2]) : getCircleData(m);
                         if (c) consider(c.cx, c.cy, 'center');
                     }
                     if (m.type === 'perp' && m.points.length === 3) {
@@ -1989,6 +2057,28 @@
                 const ux = (a2 * (by - cy) + b2 * (cy - ay) + c2 * (ay - by)) / d;
                 const uy = (a2 * (cx - bx) + b2 * (ax - cx) + c2 * (bx - ax)) / d;
                 return { cx: ux, cy: uy, r: Math.hypot(ax - ux, ay - uy) };
+            }
+
+            function getArcData(p1, p2, p3) {
+                if (!p1 || !p2 || !p3) return null;
+                const cir = computeCircle3Pt(p1, p2, p3);
+                if (!cir) return null;
+                const norm2pi = a => { while (a < 0) a += Math.PI * 2; while (a >= Math.PI * 2) a -= Math.PI * 2; return a; };
+                const a1 = norm2pi(Math.atan2(p1.y - cir.cy, p1.x - cir.cx));
+                const a2 = norm2pi(Math.atan2(p2.y - cir.cy, p2.x - cir.cx));
+                const a3 = norm2pi(Math.atan2(p3.y - cir.cy, p3.x - cir.cx));
+                const ccw13 = norm2pi(a3 - a1);
+                const ccw12 = norm2pi(a2 - a1);
+                const ccw = ccw12 <= ccw13;
+                const sweep = ccw ? ccw13 : (Math.PI * 2 - ccw13);
+                const arcLenPx = cir.r * sweep;
+                const chordPx = Math.hypot(p3.x - p1.x, p3.y - p1.y);
+                const midAngle = ccw ? (a1 + sweep / 2) : (a1 - sweep / 2);
+                return {
+                    cx: cir.cx, cy: cir.cy, r: cir.r,
+                    a1, a3, ccw, sweep, arcLenPx, chordPx,
+                    midPt: { x: cir.cx + Math.cos(midAngle) * cir.r, y: cir.cy + Math.sin(midAngle) * cir.r }
+                };
             }
 
             function getCircleData(m) {
@@ -2068,6 +2158,7 @@
             function compute25D(areaUnit2, perimUnit, d25) {
                 if (!d25 || !d25.enabled || !(d25.height > 0)) return null;
                 const u = getUnit();
+                const rawUnit = state.calibration.unit;
                 const h = d25.height;
                 const vol = areaUnit2 * h;
                 const mantle = perimUnit * h;
@@ -2076,16 +2167,16 @@
                 const mat = MATERIALS.find(x => x.id === d25.material) || MATERIALS[0];
                 const density = mat.id === 'custom' ? (d25.density > 0 ? d25.density : 1) : mat.density;
 
-                const cmMap = { mm: 0.1, cm: 1, m: 100, in: 2.54 };
+                const cmMap = { mm: 0.1, cm: 1, m: 100, in: 2.54, ft: 30.48 };
                 let massG = null;
-                if (cmMap[u]) {
-                    const k = cmMap[u];
+                if (cmMap[rawUnit]) {
+                    const k = cmMap[rawUnit];
                     const volCm3 = vol * k * k * k;
                     massG = volCm3 * density;
                 }
 
                 const fmtVol = v => {
-                    if (u === 'mm' && v >= 1000) return `${fmtDisp(v / 1000, 2)} cm³`;
+                    if (rawUnit === 'mm' && v >= 1000) return `${fmtDisp(v / 1000, 2)} cm³`;
                     return `${fmtDisp(v, state.decimals)} ${u}³`;
                 };
                 const fmtMass = g => {
@@ -2150,6 +2241,22 @@
                         label: lines.join('\n'),
                         extra: `R ${fmtDisp(r)} ${u} · P ${fmtDisp(peri)} ${u} · A ${fmtDisp(area)} ${u}²`,
                         numVal: d, unit: u, lenVal: 0, areaVal: area, circle: c, d25
+                    };
+                }
+
+                if (m.type === 'arc' && m.points.length === 3) {
+                    const ad = getArcData(m.points[0], m.points[1], m.points[2]);
+                    if (!ad) return { typeLabel: 'Arc', primary: 'Invalid', label: 'Invalid', extra: tr('collinear'), numVal: 0, unit: u, lenVal: 0, areaVal: 0 };
+                    const arcLen = pxToUnit(ad.arcLenPx);
+                    const rad = pxToUnit(ad.r);
+                    const chord = pxToUnit(ad.chordPx);
+                    const deg = ad.sweep * 180 / Math.PI;
+                    const lines = [`${m.name ? m.name + ': ' : ''}⌒ ${fmtDisp(arcLen)} ${u}`, `R ${fmtDisp(rad)} · ${fmtDisp(deg, 1)}°`];
+                    return {
+                        typeLabel: 'Arc (3-Pt)', primary: `${fmtDisp(arcLen)} ${u}`,
+                        label: lines.join('\n'),
+                        extra: `R ${fmtDisp(rad)} ${u} · C ${fmtDisp(chord)} ${u} · α ${fmtDisp(deg, 1)}°`,
+                        numVal: arcLen, unit: u, lenVal: arcLen, areaVal: 0, arc: ad
                     };
                 }
 
@@ -2244,7 +2351,7 @@
             }
 
             // -----------------------------------------------------------------
-            // 8. IMAGE LOADING, ROTATION & 4-POINT PERSPECTIVE RECTIFICATION
+            // 8. IMAGE LOADING, ROTATION, CROP, FLIP & PERSPECTIVE RECTIFY
             // -----------------------------------------------------------------
             function loadImageFromFile(file, sourceLabel) {
                 if (!file || !file.type.startsWith('image/')) {
@@ -2297,7 +2404,13 @@
                 state.baseH = h;
                 state.rotDeg = 0;
                 state.origin = null;
-                state.calibration = { p1: null, p2: null, refLength: parseNum(calLength.value) || 100, unit: calUnit.value || 'mm', pxPerUnit: null };
+                state.calibration = {
+                    p1: null, p2: null,
+                    refLength: parseNum(calLength.value) || 100,
+                    unit: calUnit.value || 'mm',
+                    customUnit: calCustomUnit.value || 'units',
+                    pxPerUnit: null, locked: false
+                };
                 state.measurements = [];
                 state.annotations = [];
                 state.templates = [];
@@ -2307,6 +2420,7 @@
                 state.activePoints = [];
                 state.selectedKind = null; state.selectedId = null;
                 state.undoStack = []; state.redoStack = [];
+                state.isDirty = false;
                 state.brightness = 100; state.contrast = 100; state.invert = false;
                 syncFilterUI();
                 syncRotUI();
@@ -2388,7 +2502,6 @@
                             t.rotDeg = normalizeDeg((t.rotDeg || 0) + deltaDeg);
                         }
                     });
-                    // Keep the visual center stationary during live rotation
                     state.panX += (ocx - ncx) * state.zoom;
                     state.panY += (ocy - ncy) * state.zoom;
                 }
@@ -2406,6 +2519,115 @@
                 render();
             }
 
+            function flipImage(axis) {
+                if (!state.rotCanvas) return;
+                const sw = state.imgW, sh = state.imgH;
+                const off = document.createElement('canvas');
+                off.width = sw; off.height = sh;
+                const octx = off.getContext('2d');
+                if (axis === 'h') { octx.translate(sw, 0); octx.scale(-1, 1); }
+                else { octx.translate(0, sh); octx.scale(1, -1); }
+                octx.drawImage(state.rotCanvas, 0, 0);
+                const newDataUrl = off.toDataURL('image/png');
+                const newImg = new Image();
+                newImg.onload = () => {
+                    pushHistory();
+                    const newId = uid('img');
+                    imageBank.set(newId, { img: newImg, dataUrl: newDataUrl, w: sw, h: sh });
+                    state.imgId = newId; state.baseImg = newImg; state.baseDataUrl = newDataUrl;
+                    state.baseW = sw; state.baseH = sh; state.rotDeg = 0;
+
+                    const flipPt = p => {
+                        if (!p) return p;
+                        return axis === 'h' ? { x: sw - p.x, y: p.y } : { x: p.x, y: sh - p.y };
+                    };
+                    const flipVec = v => {
+                        if (!v) return v;
+                        return axis === 'h' ? { x: -v.x, y: v.y } : { x: v.x, y: -v.y };
+                    };
+
+                    if (state.origin) state.origin = flipPt(state.origin);
+                    if (state.calibration.p1) state.calibration.p1 = flipPt(state.calibration.p1);
+                    if (state.calibration.p2) state.calibration.p2 = flipPt(state.calibration.p2);
+                    state.measurements.forEach(m => {
+                        m.points = m.points.map(flipPt);
+                        if (m.labelOffset) m.labelOffset = flipVec(m.labelOffset);
+                    });
+                    state.annotations.forEach(a => {
+                        if (a.p1) a.p1 = flipPt(a.p1);
+                        if (a.p2) a.p2 = flipPt(a.p2);
+                        if (a.points) a.points = a.points.map(flipPt);
+                    });
+                    state.templates.forEach(t => {
+                        if (t.cx !== undefined && t.cy !== undefined) {
+                            const np = flipPt({ x: t.cx, y: t.cy }); t.cx = np.x; t.cy = np.y;
+                        }
+                        if (t.p1) t.p1 = flipPt(t.p1);
+                        if (t.p2) t.p2 = flipPt(t.p2);
+                        if (['angleGauge', 'pcd', 'linearRow', 'holeMatrix', 'fixedLine'].includes(t.type)) {
+                            t.rotDeg = normalizeDeg(axis === 'h' ? (180 - (t.rotDeg || 0)) : -(t.rotDeg || 0));
+                        }
+                    });
+
+                    rebuildRotatedCanvas(0, false);
+                    syncRotUI();
+                    renderAllLists();
+                    render();
+                    showToast(`Flipped ${axis === 'h' ? 'horizontally' : 'vertically'} (Ctrl+Z to undo)`, 'success');
+                };
+                newImg.src = newDataUrl;
+            }
+
+            function applyCrop(p1, p2) {
+                if (!state.rotCanvas) return;
+                const x0 = Math.max(0, Math.floor(Math.min(p1.x, p2.x)));
+                const y0 = Math.max(0, Math.floor(Math.min(p1.y, p2.y)));
+                const x1 = Math.min(state.imgW, Math.ceil(Math.max(p1.x, p2.x)));
+                const y1 = Math.min(state.imgH, Math.ceil(Math.max(p1.y, p2.y)));
+                const cw = x1 - x0, ch = y1 - y0;
+                if (cw < 16 || ch < 16) {
+                    showToast('Crop area too small (min 16×16 px).', 'warn');
+                    return;
+                }
+                const off = document.createElement('canvas');
+                off.width = cw; off.height = ch;
+                off.getContext('2d').drawImage(state.rotCanvas, x0, y0, cw, ch, 0, 0, cw, ch);
+                const newDataUrl = off.toDataURL('image/png');
+                const newImg = new Image();
+                newImg.onload = () => {
+                    pushHistory();
+                    const newId = uid('img');
+                    imageBank.set(newId, { img: newImg, dataUrl: newDataUrl, w: cw, h: ch });
+                    state.imgId = newId; state.baseImg = newImg; state.baseDataUrl = newDataUrl;
+                    state.baseW = cw; state.baseH = ch; state.rotDeg = 0;
+
+                    const shiftPt = p => p ? { x: p.x - x0, y: p.y - y0 } : p;
+                    if (state.origin) state.origin = shiftPt(state.origin);
+                    if (state.calibration.p1) state.calibration.p1 = shiftPt(state.calibration.p1);
+                    if (state.calibration.p2) state.calibration.p2 = shiftPt(state.calibration.p2);
+                    state.measurements.forEach(m => { m.points = m.points.map(shiftPt); });
+                    state.annotations.forEach(a => {
+                        if (a.p1) a.p1 = shiftPt(a.p1);
+                        if (a.p2) a.p2 = shiftPt(a.p2);
+                        if (a.points) a.points = a.points.map(shiftPt);
+                    });
+                    state.templates.forEach(t => {
+                        if (t.cx !== undefined && t.cy !== undefined) { t.cx -= x0; t.cy -= y0; }
+                        if (t.p1) t.p1 = shiftPt(t.p1);
+                        if (t.p2) t.p2 = shiftPt(t.p2);
+                    });
+
+                    rebuildRotatedCanvas(0, false);
+                    syncRotUI();
+                    recalculateScale();
+                    renderAllLists();
+                    setTool('select');
+                    fitImageToCanvas();
+                    showToast(`Cropped to ${cw}×${ch} px (Ctrl+Z to undo)`, 'success');
+                };
+                newImg.src = newDataUrl;
+            }
+
             function syncRotUI() {
                 const v = Math.round(state.rotDeg * 10) / 10;
                 rotSlider.value = String(v);
@@ -2420,7 +2642,6 @@
                 chkInvert.checked = !!state.invert;
             }
 
-            // Linear system solver (Gaussian elimination with partial pivoting)
             function solveLinear(A, b) {
                 const n = b.length;
                 const M = A.map((row, i) => [...row, b[i]]);
@@ -2528,13 +2749,11 @@
                 const outW = Math.max(16, Math.round(spanW * outScale));
                 const outH = Math.max(16, Math.round(spanH * outScale));
 
-                // Final homography mapping source image -> output pixels
                 const shiftedDst = dstQuad.map(p => ({ x: (p.x - minX) * outScale, y: (p.y - minY) * outScale }));
                 const Hfinal = computeHomography(quad, shiftedDst);
                 const Hinv = invert3x3(Hfinal);
                 if (!Hinv) { showToast('Rectification matrix could not be inverted.', 'error'); return; }
 
-                // Bilinear warp from current rotated canvas
                 const srcCtx = state.rotCanvas.getContext('2d');
                 const sw = state.imgW, sh = state.imgH;
                 const srcImgData = srcCtx.getImageData(0, 0, sw, sh).data;
@@ -2601,12 +2820,13 @@
                         state.calibration = {
                             p1: { x: shiftedDst[0].x, y: shiftedDst[0].y },
                             p2: { x: shiftedDst[1].x, y: shiftedDst[1].y },
-                            refLength: realW, unit, pxPerUnit: null
+                            refLength: realW, unit, customUnit: state.calibration.customUnit || 'units', pxPerUnit: null, locked: false
                         };
                         calLength.value = String(realW);
                         calUnit.value = unit;
+                        calCustomRow.classList.toggle('hidden', unit !== 'custom');
                     } else {
-                        state.calibration = { p1: null, p2: null, refLength: realW, unit, pxPerUnit: null };
+                        state.calibration = { p1: null, p2: null, refLength: realW, unit, customUnit: state.calibration.customUnit || 'units', pxPerUnit: null, locked: false };
                     }
 
                     rebuildRotatedCanvas(0, false);
@@ -2668,13 +2888,22 @@
                 if (openSidebar && !state.sidebarOpen) setSidebarOpen(true);
             }
 
+            function mkLockIcon(locked) {
+                return locked
+                    ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`
+                    : `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`;
+            }
+
             function syncCalCollapseUI() {
                 const ok = isCalibrated();
+                const u = getUnit();
                 calBody.classList.toggle('hidden', state.calCollapsed);
                 calChev.classList.toggle('collapsed', state.calCollapsed);
                 calSummaryLine.classList.toggle('hidden', !state.calCollapsed);
-                calSumRef.textContent = state.calibration.p1 ? `REF: ${state.calibration.refLength} ${state.calibration.unit}` : 'No reference';
-                calSumScale.textContent = ok ? `${fmtDisp(state.calibration.pxPerUnit, 2)} px/${state.calibration.unit}` : '—';
+                calSumRef.textContent = state.calibration.p1 ? `REF: ${state.calibration.refLength} ${u}` : 'No reference';
+                calSumScale.textContent = ok ? `${fmtDisp(state.calibration.pxPerUnit, 2)} px/${u}` : '—';
+                btnCalLock.innerHTML = mkLockIcon(!!state.calibration.locked);
+                btnCalLock.classList.toggle('locked-on', !!state.calibration.locked);
             }
 
             function recalculateScale() {
@@ -2686,12 +2915,13 @@
                     c.pxPerUnit = null;
                 }
                 const ok = isCalibrated();
+                const u = getUnit();
                 calBadge.textContent = ok ? tr('calDone') : tr('calNone');
                 calBadge.className = 'badge ' + (ok ? 'ok' : 'warn');
                 scaleBox.classList.toggle('hidden', !ok);
-                if (ok) scaleVal.textContent = `${fmtDisp(c.pxPerUnit, 2)} px/${c.unit}`;
-                gridUnitLbl.textContent = getUnit();
-                tmplLineDefUnit.textContent = getUnit();
+                if (ok) scaleVal.textContent = `${fmtDisp(c.pxPerUnit, 2)} px/${u}`;
+                gridUnitLbl.textContent = u;
+                tmplLineDefUnit.textContent = u;
                 syncCalCollapseUI();
                 updateTopStatus();
             }
@@ -2701,7 +2931,7 @@
                     topStatus.textContent = tr('noImg');
                     topStatus.className = 'status-chip';
                 } else if (isCalibrated()) {
-                    topStatus.textContent = `${state.imgW}×${state.imgH} · ${fmtDisp(state.calibration.pxPerUnit, 2)} px/${state.calibration.unit}`;
+                    topStatus.textContent = `${state.imgW}×${state.imgH} · ${fmtDisp(state.calibration.pxPerUnit, 2)} px/${getUnit()}`;
                     topStatus.className = 'status-chip ok';
                 } else {
                     topStatus.textContent = `${state.imgW}×${state.imgH} · px`;
@@ -2715,11 +2945,12 @@
                 pushHistory();
                 state.calibration.refLength = v;
                 state.calibration.unit = calUnit.value;
+                state.calibration.customUnit = (calCustomUnit.value || 'units').trim() || 'units';
                 recalculateScale();
                 renderAllLists();
                 render();
                 if (isCalibrated()) {
-                    showToast(`Calibrated: ${fmtDisp(state.calibration.pxPerUnit, 2)} px/${state.calibration.unit}`, 'success');
+                    showToast(`Calibrated: ${fmtDisp(state.calibration.pxPerUnit, 2)} px/${getUnit()}`, 'success');
                     if (switchAfter) setTool('distance');
                 }
             }
@@ -2729,13 +2960,14 @@
                 state.activePoints = [];
                 state.dragHandle = null;
                 state.lastSnap = null;
+                isTouchAiming = false;
+                touchAimPos = null;
                 document.querySelectorAll('.rail-btn').forEach(b => {
-                    b.classList.remove('active', 'active-cal', 'active-rot', 'active-annot', 'active-tmpl');
+                    b.classList.remove('active', 'active-cal', 'active-rot', 'active-annot');
                     if (b.dataset.tool === tool) {
                         if (tool === 'calibrate') b.classList.add('active-cal');
-                        else if (tool === 'straighten' || tool === 'perspective') b.classList.add('active-rot');
+                        else if (tool === 'straighten' || tool === 'perspective' || tool === 'crop') b.classList.add('active-rot');
                         else if (tool.startsWith('annot_')) b.classList.add('active-annot');
-                        else if (tool.startsWith('tmpl_')) b.classList.add('active-tmpl');
                         else b.classList.add('active');
                     }
                 });
@@ -2750,7 +2982,7 @@
 
                 if (tool.startsWith('annot_')) switchTab('annot', false);
                 else if (tool.startsWith('tmpl_')) switchTab('tmpl', false);
-                else if (tool === 'straighten' || tool === 'perspective') switchTab('img', false);
+                else if (tool === 'straighten' || tool === 'perspective' || tool === 'crop') switchTab('img', false);
 
                 updateDraftBar();
                 updateCursor();
@@ -2781,38 +3013,40 @@
                 const t = state.tool, n = state.activePoints.length;
                 let cls = '', txt = '';
 
-                if (t === 'calibrate') { cls = 'amber'; txt = n === 0 ? 'Calibrate: click 1st reference point' : 'Calibrate: click 2nd reference point'; }
-                else if (t === 'distance') txt = n === 0 ? 'Distance: click start point' : 'Distance: click end point';
+                if (t === 'calibrate') { cls = 'amber'; txt = n === 0 ? 'Calibrate: hold/aim 1st point, release to set' : 'Calibrate: hold/aim 2nd point, release to set'; }
+                else if (t === 'distance') txt = n === 0 ? 'Distance: aim start point (release to place)' : 'Distance: aim end point (release to place)';
                 else if (t === 'diameter') {
-                    if (state.diameterMode === '2pt') txt = n === 0 ? 'Circle (2-Pt): click 1st rim point' : 'Circle (2-Pt): click opposite rim point';
-                    else txt = `Circle (3-Pt): click point ${n + 1} of 3 on edge`;
+                    if (state.diameterMode === '2pt') txt = n === 0 ? 'Circle (2-Pt): 1st rim point' : 'Circle (2-Pt): opposite rim point';
+                    else txt = `Circle (3-Pt): point ${n + 1} of 3 on edge`;
                 }
-                else if (t === 'angle') txt = ['Angle: click leg A', 'Angle: click vertex', 'Angle: click leg B'][n] || '';
-                else if (t === 'angle4') txt = ['4-Pt ∠: line 1, point 1', '4-Pt ∠: line 1, point 2', '4-Pt ∠: line 2, point 1', '4-Pt ∠: line 2, point 2'][n] || '';
-                else if (t === 'perp') txt = ['Perp.: edge point 1', 'Perp.: edge point 2', 'Perp.: click target point'][n] || '';
-                else if (t === 'polygon') txt = n === 0 ? 'Polygon: click 1st corner' : 'Polygon: click next corner · P1/Dbl-click/Enter closes';
-                else if (t === 'path') txt = n === 0 ? 'Path: click start point' : 'Path: next point · Dbl-click/Enter finishes';
-                else if (t === 'origin') { cls = 'emerald'; txt = 'Origin: click to set (0,0) reference point'; }
-                else if (t === 'straighten') { cls = 'violet'; txt = n === 0 ? 'Align: click 1st point on horizontal/vertical edge' : 'Align: click 2nd point on edge'; }
-                else if (t === 'perspective') { cls = 'violet'; txt = `Perspective: click corner ${n + 1} of 4 of a known rectangle`; }
-                else if (t === 'annot_callout') { cls = 'pink'; txt = n === 0 ? 'Callout: click arrow target point' : 'Callout: click text position'; }
-                else if (t === 'annot_text') { cls = 'pink'; txt = 'Text: click position to place free text note'; }
-                else if (t === 'annot_marker') { cls = 'pink'; txt = 'Marker: click to place marker'; }
-                else if (t === 'annot_line') { cls = 'pink'; txt = n === 0 ? 'Line: start point' : 'Line: end point'; }
-                else if (t === 'annot_arrow') { cls = 'pink'; txt = n === 0 ? 'Arrow: start point' : 'Arrow: tip'; }
+                else if (t === 'arc') txt = ['Arc: start point', 'Arc: point on curve', 'Arc: end point'][n] || '';
+                else if (t === 'angle') txt = ['Angle: leg A', 'Angle: vertex', 'Angle: leg B'][n] || '';
+                else if (t === 'angle4') txt = ['4-Pt ∠: line 1, pt 1', '4-Pt ∠: line 1, pt 2', '4-Pt ∠: line 2, pt 1', '4-Pt ∠: line 2, pt 2'][n] || '';
+                else if (t === 'perp') txt = ['Perp.: edge pt 1', 'Perp.: edge pt 2', 'Perp.: target point'][n] || '';
+                else if (t === 'polygon') txt = n === 0 ? 'Polygon: 1st corner' : 'Polygon: next corner · P1/Dbl-click/Enter closes';
+                else if (t === 'path') txt = n === 0 ? 'Path: start point' : 'Path: next point · Dbl-click/Enter finishes';
+                else if (t === 'origin') { cls = 'emerald'; txt = 'Origin: aim & release to set (0,0)'; }
+                else if (t === 'straighten') { cls = 'violet'; txt = n === 0 ? 'Align: 1st point on edge' : 'Align: 2nd point on edge'; }
+                else if (t === 'perspective') { cls = 'violet'; txt = `Perspective: corner ${n + 1} of 4 of rectangle`; }
+                else if (t === 'crop') { cls = 'violet'; txt = n === 0 ? 'Crop: 1st corner' : 'Crop: opposite corner'; }
+                else if (t === 'annot_callout') { cls = 'pink'; txt = n === 0 ? 'Callout: arrow target' : 'Callout: text position'; }
+                else if (t === 'annot_text') { cls = 'pink'; txt = 'Text: aim & release to place note'; }
+                else if (t === 'annot_marker') { cls = 'pink'; txt = 'Marker: aim & release to place'; }
+                else if (t === 'annot_line') { cls = 'pink'; txt = n === 0 ? 'Line: start' : 'Line: end'; }
+                else if (t === 'annot_arrow') { cls = 'pink'; txt = n === 0 ? 'Arrow: start' : 'Arrow: tip'; }
                 else if (t === 'annot_rect') { cls = 'pink'; txt = n === 0 ? 'Rect: 1st corner' : 'Rect: opposite corner'; }
                 else if (t === 'annot_circle') { cls = 'pink'; txt = n === 0 ? 'Circle: center' : 'Circle: rim'; }
                 else if (t === 'annot_ellipse') { cls = 'pink'; txt = n === 0 ? 'Ellipse: 1st corner' : 'Ellipse: opposite corner'; }
                 else if (t === 'annot_poly') { cls = 'pink'; txt = n === 0 ? 'Draw Polygon: 1st corner' : 'Draw Polygon: next · Dbl-click/Enter finishes'; }
-                else if (t === 'tmpl_angle') { cls = 'emerald'; txt = 'Angle gauge (35°): click vertex position'; }
-                else if (t === 'tmpl_circle') { cls = 'emerald'; txt = 'Circle gauge: click center'; }
-                else if (t === 'tmpl_pcd') { cls = 'emerald'; txt = 'Bolt circle: click center'; }
-                else if (t === 'tmpl_grid') { cls = 'emerald'; txt = 'Hole matrix: click center'; }
-                else if (t === 'tmpl_offset') { cls = 'emerald'; txt = n === 0 ? 'Offset: edge point 1' : 'Offset: edge point 2'; }
-                else if (t === 'tmpl_linear') { cls = 'emerald'; txt = n === 0 ? 'Linear row: click start point' : 'Linear row: click direction'; }
-                else if (t === 'tmpl_divide') { cls = 'emerald'; txt = n === 0 ? 'Divide: click start point' : 'Divide: click end point'; }
-                else if (t === 'tmpl_line') { cls = 'emerald'; txt = n === 0 ? 'Line gauge: click start point' : 'Line gauge: click direction (Shift = 45° snap)'; }
-                else if (t === 'select') txt = 'Select: drag handles, labels, text & gauges · Dbl-click edits text';
+                else if (t === 'tmpl_angle') { cls = 'emerald'; txt = 'Angle gauge (35°): vertex position'; }
+                else if (t === 'tmpl_circle') { cls = 'emerald'; txt = 'Circle gauge: center'; }
+                else if (t === 'tmpl_pcd') { cls = 'emerald'; txt = 'Bolt circle: center'; }
+                else if (t === 'tmpl_grid') { cls = 'emerald'; txt = 'Hole matrix: center'; }
+                else if (t === 'tmpl_offset') { cls = 'emerald'; txt = n === 0 ? 'Offset: edge pt 1' : 'Offset: edge pt 2'; }
+                else if (t === 'tmpl_linear') { cls = 'emerald'; txt = n === 0 ? 'Linear row: start' : 'Linear row: direction'; }
+                else if (t === 'tmpl_divide') { cls = 'emerald'; txt = n === 0 ? 'Divide: start' : 'Divide: end'; }
+                else if (t === 'tmpl_line') { cls = 'emerald'; txt = n === 0 ? 'Line gauge: start' : 'Line gauge: direction'; }
+                else if (t === 'select') txt = 'Select: drag handles/text · Arrows nudge · Ctrl+D dup';
                 else if (t === 'pan') txt = 'Pan: drag canvas to move view';
 
                 hintDot.className = 'hint-dot' + (cls ? ' ' + cls : '');
@@ -2826,7 +3060,7 @@
                 if (state.baseImg && state.isMouseOver) {
                     const p = state.lastSnap || state.mouseImg;
                     const dx = pxToUnit(p.x - orig.x);
-                    const dy = pxToUnit(-(p.y - orig.y)); // math +Y upward
+                    const dy = pxToUnit(-(p.y - orig.y));
                     const d = Math.hypot(dx, dy);
                     const ang = Math.atan2(dy, dx) * 180 / Math.PI;
                     const u = getUnit();
@@ -2905,19 +3139,15 @@
             }
 
             function drawScene(c, baseScale, interactive) {
-                if (interactive) labelBounds.clear(); // MUST clear BEFORE drawing anything!
+                if (interactive) labelBounds.clear();
                 const lwScale = baseScale * state.lineWidth;
 
-                if (state.gridEnabled && (interactive || state.gridExport)) {
-                    drawGrid(c, baseScale);
-                }
-
+                if (state.gridEnabled && (interactive || state.gridExport)) drawGrid(c, baseScale);
                 drawTemplates(c, lwScale, baseScale, interactive);
                 drawOrigin(c, baseScale, interactive);
 
-                // Calibration REF line
                 if (state.showRef && state.calibration.p1 && state.calibration.p2) {
-                    const lbl = `REF: ${state.calibration.refLength} ${state.calibration.unit}`;
+                    const lbl = `REF: ${state.calibration.refLength} ${getUnit()}`;
                     drawDistShape(c, state.calibration.p1, state.calibration.p2, '#f59e0b', lbl, lwScale, baseScale, true, interactive, false, null, null);
                 }
 
@@ -2926,10 +3156,42 @@
 
                 if (interactive && state.isMouseOver) {
                     drawDraftPreview(c, lwScale, baseScale);
-                    if (state.lastSnap && !state.dragHandle?.noSnap) {
-                        drawSnapIndicator(c, state.lastSnap, baseScale);
+                    if (isTouchAiming) {
+                        const tgt = getEffectivePoint(state.mouseImg);
+                        drawTouchCrosshair(c, tgt, baseScale);
                     }
+                    if (state.lastSnap && !state.dragHandle?.noSnap) drawSnapIndicator(c, state.lastSnap, baseScale);
                 }
+            }
+
+            function drawTouchCrosshair(c, pt, baseScale) {
+                const arm = 20 / state.zoom;
+                const gap = 5 / state.zoom;
+                const r = 7 / state.zoom;
+                c.save();
+                c.strokeStyle = 'rgba(0,0,0,0.75)';
+                c.lineWidth = 3.2 / state.zoom;
+                c.beginPath();
+                c.moveTo(pt.x - arm, pt.y); c.lineTo(pt.x - gap, pt.y);
+                c.moveTo(pt.x + gap, pt.y); c.lineTo(pt.x + arm, pt.y);
+                c.moveTo(pt.x, pt.y - arm); c.lineTo(pt.x, pt.y - gap);
+                c.moveTo(pt.x, pt.y + gap); c.lineTo(pt.x, pt.y + arm);
+                c.stroke();
+
+                c.strokeStyle = '#38bdf8';
+                c.lineWidth = 1.6 / state.zoom;
+                c.beginPath();
+                c.moveTo(pt.x - arm, pt.y); c.lineTo(pt.x - gap, pt.y);
+                c.moveTo(pt.x + gap, pt.y); c.lineTo(pt.x + arm, pt.y);
+                c.moveTo(pt.x, pt.y - arm); c.lineTo(pt.x, pt.y - gap);
+                c.moveTo(pt.x, pt.y + gap); c.lineTo(pt.x, pt.y + arm);
+                c.stroke();
+
+                c.strokeStyle = '#f59e0b';
+                c.beginPath();
+                c.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+                c.stroke();
+                c.restore();
             }
 
             function drawGrid(c, baseScale) {
@@ -2969,9 +3231,7 @@
                 c.fillStyle = '#10b981';
                 c.font = `700 ${Math.max(10, 11 * baseScale)}px ui-monospace, monospace`;
                 c.fillText('(0,0)', x + r + 5 * baseScale, y - r);
-                if (interactive && state.selectedKind === 'origin') {
-                    drawHandle(c, state.origin, '#10b981', baseScale, true);
-                }
+                if (interactive && state.selectedKind === 'origin') drawHandle(c, state.origin, '#10b981', baseScale, true);
                 c.restore();
             }
 
@@ -2986,6 +3246,8 @@
                         drawDistShape(c, m.points[0], m.points[1], m.color, res.label, scale, baseScale, false, interactive, isSel, m.id, off);
                     } else if (m.type === 'diameter' && res.circle) {
                         drawCircleShape(c, m, res.circle, m.color, res.label, scale, baseScale, interactive, isSel, m.id, off);
+                    } else if (m.type === 'arc' && res.arc) {
+                        drawArcShape(c, m, res.arc, m.color, res.label, scale, baseScale, interactive, isSel, m.id, off);
                     } else if (m.type === 'angle' && m.points.length === 3) {
                         drawAngleShape(c, m.points[0], m.points[1], m.points[2], m.color, res.label, scale, baseScale, !!m.reflex, interactive, isSel, m.id, off);
                     } else if (m.type === 'angle4' && m.points.length === 4) {
@@ -3041,6 +3303,36 @@
                 const ox = off ? off.x : 0, oy = off ? off.y : 0;
                 const lx = cx + ox, ly = cy - r - 20 * baseScale + oy;
                 if (Math.hypot(ox, oy) > 8 * baseScale) drawLeader(c, cx, cy - r, lx, ly, col, baseScale);
+                drawLabelPill(c, lx, ly, lbl, col, baseScale, isSel, hitId ? `meas:${hitId}` : null);
+            }
+
+            function drawArcShape(c, m, ad, col, lbl, scale, baseScale, showH, isSel, hitId, off) {
+                const { cx, cy, r, a1, a3, ccw, midPt } = ad;
+                c.save();
+                c.shadowColor = 'rgba(0,0,0,0.55)'; c.shadowBlur = 3.5 * scale;
+                c.strokeStyle = col; c.lineWidth = (isSel ? 3.5 : 2.3) * scale;
+                c.beginPath();
+                c.arc(cx, cy, r, a1, a3, !ccw);
+                c.stroke();
+
+                c.setLineDash([5 * scale, 4 * scale]);
+                c.lineWidth = 1.2 * scale;
+                c.globalAlpha = 0.72;
+                c.beginPath();
+                c.moveTo(cx, cy); c.lineTo(m.points[0].x, m.points[0].y);
+                c.moveTo(cx, cy); c.lineTo(m.points[2].x, m.points[2].y);
+                c.stroke();
+                c.setLineDash([]);
+                c.globalAlpha = 1;
+
+                const cr = 6 * baseScale;
+                c.beginPath(); c.moveTo(cx - cr, cy); c.lineTo(cx + cr, cy); c.moveTo(cx, cy - cr); c.lineTo(cx, cy + cr); c.stroke();
+                c.restore();
+
+                if (showH) m.points.forEach(p => drawHandle(c, p, col, baseScale, isSel));
+                const ox = off ? off.x : 0, oy = off ? off.y : 0;
+                const lx = midPt.x + ox, ly = midPt.y - 18 * baseScale + oy;
+                if (Math.hypot(ox, oy) > 8 * baseScale) drawLeader(c, midPt.x, midPt.y, lx, ly, col, baseScale);
                 drawLabelPill(c, lx, ly, lbl, col, baseScale, isSel, hitId ? `meas:${hitId}` : null);
             }
 
@@ -3118,7 +3410,6 @@
                 }
                 c.lineWidth = (isSel ? 3.4 : 2.3) * scale;
                 c.beginPath(); c.moveTo(p3.x, p3.y); c.lineTo(foot.x, foot.y); c.stroke();
-                // Right angle square marker
                 const ux = p2.x - p1.x, uy = p2.y - p1.y, ul = Math.hypot(ux, uy) || 1;
                 const vx = p3.x - foot.x, vy = p3.y - foot.y, vl = Math.hypot(vx, vy) || 1;
                 const sq = Math.min(11 * baseScale, vl * 0.45);
@@ -3443,7 +3734,15 @@
 
                 c.save();
                 if (t === 'calibrate' && pts.length === 1) {
-                    drawDistShape(c, pts[0], cur, '#f59e0b', `REF: ${state.calibration.refLength} ${state.calibration.unit}`, scale, baseScale, true, true, false, null, null);
+                    drawDistShape(c, pts[0], cur, '#f59e0b', `REF: ${state.calibration.refLength} ${getUnit()}`, scale, baseScale, true, true, false, null, null);
+                } else if (t === 'crop' && pts.length === 1) {
+                    const x = Math.min(pts[0].x, cur.x), y = Math.min(pts[0].y, cur.y);
+                    const w = Math.abs(cur.x - pts[0].x), h = Math.abs(cur.y - pts[0].y);
+                    c.fillStyle = 'rgba(167,139,250,0.16)';
+                    c.strokeStyle = '#a78bfa'; c.lineWidth = 2 * scale;
+                    c.setLineDash([7 * scale, 4 * scale]);
+                    c.fillRect(x, y, w, h); c.strokeRect(x, y, w, h);
+                    c.setLineDash([]);
                 } else if (t === 'distance' && pts.length === 1) {
                     const len = pxToUnit(Math.hypot(cur.x - pts[0].x, cur.y - pts[0].y));
                     drawDistShape(c, pts[0], cur, pCol, `${fmtDisp(len)} ${getUnit()}`, scale, baseScale, false, true, false, null, null);
@@ -3452,11 +3751,20 @@
                         const tmp = { mode: '2pt', points: [pts[0], cur] };
                         drawCircleShape(c, tmp, getCircleData(tmp), pCol, getMeasMetrics(tmp).label, scale, baseScale, true, false, null, null);
                     } else if (state.diameterMode === '3pt') {
-                        if (pts.length === 1) { drawSegDash(c, pts[0], cur, pCol, baseScale); }
+                        if (pts.length === 1) drawSegDash(c, pts[0], cur, pCol, baseScale);
                         else if (pts.length === 2) {
                             const tmp = { mode: '3pt', points: [pts[0], pts[1], cur] };
                             const cir = getCircleData(tmp);
                             if (cir) drawCircleShape(c, tmp, cir, pCol, getMeasMetrics(tmp).label, scale, baseScale, true, false, null, null);
+                        }
+                    }
+                } else if (t === 'arc') {
+                    if (pts.length === 1) drawSegDash(c, pts[0], cur, pCol, baseScale);
+                    else if (pts.length === 2) {
+                        const ad = getArcData(pts[0], pts[1], cur);
+                        if (ad) {
+                            const tmp = { id: '_tmp', type: 'arc', name: '', color: pCol, points: [pts[0], pts[1], cur] };
+                            drawArcShape(c, tmp, ad, pCol, getMeasMetrics(tmp).label, scale, baseScale, true, false, null, { x: 0, y: 0 });
                         }
                     }
                 } else if (t === 'angle') {
@@ -3503,8 +3811,7 @@
                     const len = getDefaultLineLen();
                     const lenPx = unitToPx(len);
                     const rad = Math.hypot(cur.y - pts[0].y, cur.x - pts[0].x) > 0.5
-                        ? Math.atan2(cur.y - pts[0].y, cur.x - pts[0].x)
-                        : 0;
+                        ? Math.atan2(cur.y - pts[0].y, cur.x - pts[0].x) : 0;
                     const ux = Math.cos(rad), uy = Math.sin(rad);
                     const pEnd = { x: pts[0].x + ux * lenPx, y: pts[0].y + uy * lenPx };
                     c.strokeStyle = pCol; c.lineWidth = 2.1 * scale;
@@ -3691,15 +3998,15 @@
             }
 
             // -----------------------------------------------------------------
-            // 12. HIT-TESTING (HANDLES, LABELS, BODIES)
+            // 12. HIT-TESTING (TOUCH-AWARE RADIUS & LOCK SUPPORT)
             // -----------------------------------------------------------------
             function findHandleAt(sx, sy) {
-                const rad = 11;
+                const rad = lastTouchActive ? 22 : 11;
                 if (state.origin) {
                     const so = imgToScreen(state.origin.x, state.origin.y);
                     if (Math.hypot(so.x - sx, so.y - sy) <= rad) return { kind: 'origin' };
                 }
-                if (state.showRef && state.calibration.p1 && state.calibration.p2) {
+                if (state.showRef && !state.calibration.locked && state.calibration.p1 && state.calibration.p2) {
                     for (let i = 0; i < 2; i++) {
                         const pt = i === 0 ? state.calibration.p1 : state.calibration.p2;
                         const s = imgToScreen(pt.x, pt.y);
@@ -3707,14 +4014,14 @@
                     }
                 }
                 for (let i = state.measurements.length - 1; i >= 0; i--) {
-                    const m = state.measurements[i]; if (!m.visible) continue;
+                    const m = state.measurements[i]; if (!m.visible || m.locked) continue;
                     for (let p = 0; p < m.points.length; p++) {
                         const s = imgToScreen(m.points[p].x, m.points[p].y);
                         if (Math.hypot(s.x - sx, s.y - sy) <= rad) return { kind: 'meas', id: m.id, index: p };
                     }
                 }
                 for (let i = state.annotations.length - 1; i >= 0; i--) {
-                    const a = state.annotations[i]; if (!a.visible) continue;
+                    const a = state.annotations[i]; if (!a.visible || a.locked) continue;
                     if (a.type === 'poly' && a.points) {
                         for (let p = 0; p < a.points.length; p++) {
                             const s = imgToScreen(a.points[p].x, a.points[p].y);
@@ -3730,7 +4037,7 @@
                     }
                 }
                 for (let i = state.templates.length - 1; i >= 0; i--) {
-                    const t = state.templates[i]; if (!t.visible) continue;
+                    const t = state.templates[i]; if (!t.visible || t.locked) continue;
                     const baseScale = Math.max(state.imgW, state.imgH) / 1000;
                     if (t.cx !== undefined && t.cy !== undefined) {
                         const sc = imgToScreen(t.cx, t.cy);
@@ -3778,9 +4085,10 @@
             }
 
             function findLabelAt(imgPt) {
+                const pad = lastTouchActive ? 8 / state.zoom : 0;
                 const entries = Array.from(labelBounds.entries()).reverse();
                 for (const [key, b] of entries) {
-                    if (imgPt.x >= b.x && imgPt.x <= b.x + b.w && imgPt.y >= b.y && imgPt.y <= b.y + b.h) {
+                    if (imgPt.x >= b.x - pad && imgPt.x <= b.x + b.w + pad && imgPt.y >= b.y - pad && imgPt.y <= b.y + b.h + pad) {
                         const [kind, id] = key.split(':');
                         return { kind, id };
                     }
@@ -3790,7 +4098,7 @@
 
             function findBodyAt(sx, sy) {
                 const p = screenToImage(sx, sy);
-                const tol = 10 / state.zoom;
+                const tol = (lastTouchActive ? 18 : 10) / state.zoom;
                 for (let i = state.annotations.length - 1; i >= 0; i--) {
                     const a = state.annotations[i]; if (!a.visible) continue;
                     if ((a.type === 'line' || a.type === 'arrow') && a.p1 && a.p2 && distPointToSeg(p, a.p1, a.p2) <= tol) return { kind: 'annot', id: a.id };
@@ -3829,6 +4137,10 @@
                         const c = getCircleData(m);
                         if (c && (Math.abs(Math.hypot(p.x - c.cx, p.y - c.cy) - c.r) <= tol || Math.hypot(p.x - c.cx, p.y - c.cy) <= tol)) return { kind: 'meas', id: m.id };
                     }
+                    if (m.type === 'arc' && m.points.length === 3) {
+                        const ad = getArcData(m.points[0], m.points[1], m.points[2]);
+                        if (ad && Math.abs(Math.hypot(p.x - ad.cx, p.y - ad.cy) - ad.r) <= tol) return { kind: 'meas', id: m.id };
+                    }
                     if (m.type === 'angle' && m.points.length === 3) {
                         if (distPointToSeg(p, m.points[0], m.points[1]) <= tol || distPointToSeg(p, m.points[1], m.points[2]) <= tol) return { kind: 'meas', id: m.id };
                     }
@@ -3846,7 +4158,6 @@
                         }
                     }
                 }
-                // Allow selecting and dragging fixed-length Line Gauges directly by their body
                 for (let i = state.templates.length - 1; i >= 0; i--) {
                     const t = state.templates[i];
                     if (!t.visible || t.type !== 'fixedLine') continue;
@@ -3857,7 +4168,7 @@
             }
 
             // -----------------------------------------------------------------
-            // 13. SIDEBAR LISTS (MEASUREMENTS, ANNOTATIONS, GAUGES)
+            // 13. SIDEBAR LISTS, STATISTICS, DUPLICATE & NUDGE
             // -----------------------------------------------------------------
             function renderAllLists() {
                 renderMeasList();
@@ -3874,12 +4185,114 @@
                     : `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
             }
 
+            function mkDupIcon() {
+                return `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+            }
+
             function mkEditIcon() {
                 return `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
             }
 
             function mkDelIcon() {
                 return `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+            }
+
+            function duplicateObject(kind, id) {
+                const off = 22;
+                if (kind === 'meas') {
+                    const src = state.measurements.find(x => x.id === id); if (!src) return;
+                    pushHistory();
+                    const copy = JSON.parse(JSON.stringify(src));
+                    copy.id = uid('m'); copy.locked = false;
+                    copy.name = (src.name ? src.name + ' (copy)' : 'Copy');
+                    copy.points = copy.points.map(p => ({ x: p.x + off, y: p.y + off }));
+                    state.measurements.push(copy);
+                    state.selectedKind = 'meas'; state.selectedId = copy.id;
+                } else if (kind === 'annot') {
+                    const src = state.annotations.find(x => x.id === id); if (!src) return;
+                    pushHistory();
+                    const copy = JSON.parse(JSON.stringify(src));
+                    copy.id = uid('a'); copy.locked = false;
+                    if (copy.p1) { copy.p1.x += off; copy.p1.y += off; }
+                    if (copy.p2) { copy.p2.x += off; copy.p2.y += off; }
+                    if (copy.points) copy.points = copy.points.map(p => ({ x: p.x + off, y: p.y + off }));
+                    state.annotations.push(copy);
+                    state.selectedKind = 'annot'; state.selectedId = copy.id;
+                } else if (kind === 'tmpl') {
+                    const src = state.templates.find(x => x.id === id); if (!src) return;
+                    pushHistory();
+                    const copy = JSON.parse(JSON.stringify(src));
+                    copy.id = uid('t'); copy.locked = false;
+                    copy.name = (src.name ? src.name + ' (copy)' : 'Copy');
+                    if (copy.cx !== undefined) { copy.cx += off; copy.cy += off; }
+                    if (copy.p1) { copy.p1.x += off; copy.p1.y += off; }
+                    if (copy.p2) { copy.p2.x += off; copy.p2.y += off; }
+                    state.templates.push(copy);
+                    state.selectedKind = 'tmpl'; state.selectedId = copy.id;
+                } else return;
+                renderAllLists(); render();
+                showToast('Duplicated.', 'info');
+            }
+
+            function nudgeSelected(dx, dy) {
+                if (!state.selectedKind || !state.selectedId) return;
+                if (state.selectedKind !== 'origin' && isObjLocked(state.selectedKind, state.selectedId)) {
+                    showToast('Item is locked.', 'warn'); return;
+                }
+                pushHistory();
+                if (state.selectedKind === 'origin' && state.origin) {
+                    state.origin = { x: state.origin.x + dx, y: state.origin.y + dy };
+                } else if (state.selectedKind === 'meas') {
+                    const m = state.measurements.find(x => x.id === state.selectedId);
+                    if (m) m.points = m.points.map(p => ({ x: p.x + dx, y: p.y + dy }));
+                } else if (state.selectedKind === 'annot') {
+                    const a = state.annotations.find(x => x.id === state.selectedId);
+                    if (a) {
+                        if (a.p1) { a.p1.x += dx; a.p1.y += dy; }
+                        if (a.p2) { a.p2.x += dx; a.p2.y += dy; }
+                        if (a.points) a.points = a.points.map(p => ({ x: p.x + dx, y: p.y + dy }));
+                    }
+                } else if (state.selectedKind === 'tmpl') {
+                    const t = state.templates.find(x => x.id === state.selectedId);
+                    if (t) {
+                        if (t.cx !== undefined) { t.cx += dx; t.cy += dy; }
+                        if (t.p1) { t.p1.x += dx; t.p1.y += dy; }
+                        if (t.p2) { t.p2.x += dx; t.p2.y += dy; }
+                    }
+                }
+                renderAllLists(); render();
+            }
+
+            function renderStatistics(list) {
+                const groups = new Map();
+                list.forEach(m => {
+                    if (!m.visible) return;
+                    const res = getMeasMetrics(m);
+                    if (!Number.isFinite(res.numVal) || res.numVal === 0 && res.primary === 'Invalid') return;
+                    const key = m.type;
+                    if (!groups.has(key)) groups.set(key, { vals: [], unit: res.unit });
+                    groups.get(key).vals.push(res.numVal);
+                });
+                const names = {
+                    distance: 'Dist', diameter: 'Circle Ø', arc: 'Arc',
+                    angle: 'Angle', angle4: '4-Pt ∠', perp: 'Perp',
+                    polygon: 'Poly A', path: 'Path'
+                };
+                const rows = [];
+                groups.forEach((g, key) => {
+                    if (g.vals.length < 2) return;
+                    const min = Math.min(...g.vals);
+                    const max = Math.max(...g.vals);
+                    const avg = g.vals.reduce((a, b) => a + b, 0) / g.vals.length;
+                    const rng = max - min;
+                    rows.push(`<div class="stats-row"><strong>${names[key] || key} (${g.vals.length})</strong>: Min ${fmtDisp(min)} · Max ${fmtDisp(max)} · Ø ${fmtDisp(avg)} · Δ ${fmtDisp(rng)} ${escapeHtml(g.unit)}</div>`);
+                });
+                if (rows.length > 0) {
+                    statsBox.innerHTML = rows.join('');
+                    statsBox.classList.remove('hidden');
+                } else {
+                    statsBox.classList.add('hidden');
+                }
             }
 
             function renderMeasList() {
@@ -3891,6 +4304,7 @@
 
                 if (list.length === 0) {
                     summaryBox.classList.add('hidden');
+                    statsBox.classList.add('hidden');
                     measListEl.innerHTML = `<div class="empty-list">${tr('emptyMeas')}</div>`;
                     return;
                 }
@@ -3910,7 +4324,10 @@
                     }
 
                     const card = document.createElement('div');
-                    card.className = 'item-card' + (state.selectedKind === 'meas' && state.selectedId === m.id ? ' selected' : '') + (!m.visible ? ' is-hidden' : '');
+                    card.className = 'item-card'
+                        + (state.selectedKind === 'meas' && state.selectedId === m.id ? ' selected' : '')
+                        + (!m.visible ? ' is-hidden' : '')
+                        + (m.locked ? ' is-locked' : '');
                     card.addEventListener('click', e => {
                         if (e.target.closest('button') || e.target.closest('input') || e.target.closest('select') || e.target.closest('label')) return;
                         state.selectedKind = 'meas'; state.selectedId = state.selectedId === m.id ? null : m.id;
@@ -3923,11 +4340,16 @@
                     ci.addEventListener('change', () => { pushHistory(); m.color = ci.value; render(); });
                     const ni = document.createElement('input'); ni.type = 'text'; ni.value = m.name || ''; ni.className = 'item-name';
                     ni.addEventListener('change', () => { pushHistory(); m.name = ni.value.trim(); render(); });
+                    const lb = document.createElement('button'); lb.className = 'icon-btn' + (m.locked ? ' locked-on' : ''); lb.title = tr('lockBtn'); lb.innerHTML = mkLockIcon(!!m.locked);
+                    lb.addEventListener('click', () => { m.locked = !m.locked; renderMeasList(); render(); });
+                    const dupb = document.createElement('button'); dupb.className = 'icon-btn'; dupb.title = tr('dupBtn'); dupb.innerHTML = mkDupIcon();
+                    dupb.addEventListener('click', () => duplicateObject('meas', m.id));
                     const vb = document.createElement('button'); vb.className = 'icon-btn'; vb.innerHTML = mkVisIcon(m.visible);
                     vb.addEventListener('click', () => { m.visible = !m.visible; renderMeasList(); render(); });
                     const db = document.createElement('button'); db.className = 'icon-btn del'; db.innerHTML = mkDelIcon();
+                    db.disabled = !!m.locked;
                     db.addEventListener('click', () => { deleteSelected('meas', m.id); });
-                    top.append(ci, ni, vb, db);
+                    top.append(ci, ni, lb, dupb, vb, db);
 
                     const vr = document.createElement('div'); vr.className = 'meas-val-row';
                     vr.innerHTML = `<span class="meas-type">${escapeHtml(res.typeLabel)}</span><span class="meas-val">${escapeHtml(res.primary)}</span>`;
@@ -4038,8 +4460,10 @@
                 sumAreaVal.textContent = sumArea > 0 ? `${fmtDisp(sumArea)} ${u}²` : '—';
                 sumVolCard.classList.toggle('hidden', !hasVol);
                 sumMassCard.classList.toggle('hidden', !hasMass);
-                if (hasVol) sumVolVal.textContent = (u === 'mm' && sumVol >= 1000) ? `${fmtDisp(sumVol / 1000, 2)} cm³` : `${fmtDisp(sumVol)} ${u}³`;
+                if (hasVol) sumVolVal.textContent = (state.calibration.unit === 'mm' && sumVol >= 1000) ? `${fmtDisp(sumVol / 1000, 2)} cm³` : `${fmtDisp(sumVol)} ${u}³`;
                 if (hasMass) sumMassVal.textContent = sumMassG >= 1000 ? `${fmtDisp(sumMassG / 1000, 2)} kg` : `${fmtDisp(sumMassG, 1)} g`;
+
+                renderStatistics(list);
             }
 
             function renderAnnotList() {
@@ -4060,7 +4484,10 @@
                 };
                 list.forEach(a => {
                     const card = document.createElement('div');
-                    card.className = 'item-card' + (state.selectedKind === 'annot' && state.selectedId === a.id ? ' selected' : '') + (!a.visible ? ' is-hidden' : '');
+                    card.className = 'item-card'
+                        + (state.selectedKind === 'annot' && state.selectedId === a.id ? ' selected' : '')
+                        + (!a.visible ? ' is-hidden' : '')
+                        + (a.locked ? ' is-locked' : '');
                     card.addEventListener('click', e => {
                         if (e.target.closest('button') || e.target.closest('input')) return;
                         state.selectedKind = 'annot'; state.selectedId = state.selectedId === a.id ? null : a.id;
@@ -4080,11 +4507,16 @@
                         eb.addEventListener('click', () => editAnnotationText(a));
                         top.appendChild(eb);
                     }
+                    const lb = document.createElement('button'); lb.className = 'icon-btn' + (a.locked ? ' locked-on' : ''); lb.title = tr('lockBtn'); lb.innerHTML = mkLockIcon(!!a.locked);
+                    lb.addEventListener('click', () => { a.locked = !a.locked; renderAnnotList(); render(); });
+                    const dupb = document.createElement('button'); dupb.className = 'icon-btn'; dupb.title = tr('dupBtn'); dupb.innerHTML = mkDupIcon();
+                    dupb.addEventListener('click', () => duplicateObject('annot', a.id));
                     const vb = document.createElement('button'); vb.className = 'icon-btn'; vb.innerHTML = mkVisIcon(a.visible);
                     vb.addEventListener('click', () => { a.visible = !a.visible; renderAnnotList(); render(); });
                     const db = document.createElement('button'); db.className = 'icon-btn del'; db.innerHTML = mkDelIcon();
+                    db.disabled = !!a.locked;
                     db.addEventListener('click', () => deleteSelected('annot', a.id));
-                    top.append(vb, db);
+                    top.append(lb, dupb, vb, db);
                     card.appendChild(top);
                     annotListEl.appendChild(card);
                 });
@@ -4120,7 +4552,10 @@
 
                 list.forEach(t => {
                     const card = document.createElement('div');
-                    card.className = 'item-card' + (state.selectedKind === 'tmpl' && state.selectedId === t.id ? ' selected' : '') + (!t.visible ? ' is-hidden' : '');
+                    card.className = 'item-card'
+                        + (state.selectedKind === 'tmpl' && state.selectedId === t.id ? ' selected' : '')
+                        + (!t.visible ? ' is-hidden' : '')
+                        + (t.locked ? ' is-locked' : '');
                     card.addEventListener('click', e => {
                         if (e.target.closest('button') || e.target.closest('input') || e.target.closest('label')) return;
                         state.selectedKind = 'tmpl'; state.selectedId = state.selectedId === t.id ? null : t.id;
@@ -4133,11 +4568,16 @@
                     ci.addEventListener('change', () => { pushHistory(); t.color = ci.value; render(); });
                     const ni = document.createElement('input'); ni.type = 'text'; ni.value = t.name || ''; ni.className = 'item-name';
                     ni.addEventListener('change', () => { pushHistory(); t.name = ni.value.trim(); render(); });
+                    const lb = document.createElement('button'); lb.className = 'icon-btn' + (t.locked ? ' locked-on' : ''); lb.title = tr('lockBtn'); lb.innerHTML = mkLockIcon(!!t.locked);
+                    lb.addEventListener('click', () => { t.locked = !t.locked; renderTmplList(); render(); });
+                    const dupb = document.createElement('button'); dupb.className = 'icon-btn'; dupb.title = tr('dupBtn'); dupb.innerHTML = mkDupIcon();
+                    dupb.addEventListener('click', () => duplicateObject('tmpl', t.id));
                     const vb = document.createElement('button'); vb.className = 'icon-btn'; vb.innerHTML = mkVisIcon(t.visible);
                     vb.addEventListener('click', () => { t.visible = !t.visible; renderTmplList(); render(); });
                     const db = document.createElement('button'); db.className = 'icon-btn del'; db.innerHTML = mkDelIcon();
+                    db.disabled = !!t.locked;
                     db.addEventListener('click', () => deleteSelected('tmpl', t.id));
-                    top.append(ci, ni, vb, db);
+                    top.append(ci, ni, lb, dupb, vb, db);
 
                     const ps = document.createElement('div'); ps.className = 'tmpl-params';
                     const mkField = (labelTxt, val, setter, focusId = null) => {
@@ -4248,6 +4688,7 @@
             }
 
             function deleteSelected(kind, id) {
+                if (isObjLocked(kind, id)) { showToast('Item is locked.', 'warn'); return; }
                 pushHistory();
                 if (kind === 'meas') state.measurements = state.measurements.filter(x => x.id !== id);
                 else if (kind === 'annot') state.annotations = state.annotations.filter(x => x.id !== id);
@@ -4309,7 +4750,7 @@
             function saveProject() {
                 if (!state.baseImg) return;
                 const payload = {
-                    format: 'GeoMeasureCAD', version: 2,
+                    format: 'GeoMeasureCAD', version: 3,
                     imageDataUrl: state.baseDataUrl,
                     rotDeg: state.rotDeg,
                     origin: state.origin,
@@ -4336,6 +4777,7 @@
                 a.href = url; a.download = `GeoMeasure_Project_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.json`;
                 a.click();
                 setTimeout(() => URL.revokeObjectURL(url), 1000);
+                state.isDirty = false;
                 showToast('Project saved (.json).', 'success');
             }
 
@@ -4356,7 +4798,7 @@
                             state.baseW = img.naturalWidth; state.baseH = img.naturalHeight;
                             state.rotDeg = d.rotDeg || 0;
                             state.origin = d.origin || null;
-                            state.calibration = d.calibration || { p1: null, p2: null, refLength: 100, unit: 'mm', pxPerUnit: null };
+                            state.calibration = d.calibration || { p1: null, p2: null, refLength: 100, unit: 'mm', customUnit: 'units', pxPerUnit: null, locked: false };
                             state.measurements = d.measurements || [];
                             state.annotations = d.annotations || [];
                             state.templates = d.templates || [];
@@ -4365,6 +4807,7 @@
                             state.colorIndex = d.colorIndex || 0;
                             state.selectedKind = null; state.selectedId = null;
                             state.undoStack = []; state.redoStack = [];
+                            state.isDirty = false;
                             if (d.grid) {
                                 state.gridEnabled = !!d.grid.enabled; state.gridStep = d.grid.step || 50;
                                 state.gridOpacity = d.grid.opacity || 0.4; state.gridColor = d.grid.color || '#38bdf8';
@@ -4386,6 +4829,8 @@
                             rebuildRotatedCanvas(state.rotDeg, false);
                             calLength.value = String(state.calibration.refLength);
                             calUnit.value = state.calibration.unit;
+                            calCustomUnit.value = state.calibration.customUnit || 'units';
+                            calCustomRow.classList.toggle('hidden', state.calibration.unit !== 'custom');
                             projectNotes.value = state.notes;
                             gridStepIn.value = String(state.gridStep);
                             gridOpacityIn.value = String(Math.round(state.gridOpacity * 100));
@@ -4435,8 +4880,9 @@
                     state.notes = ''; projectNotes.value = '';
                     state.selectedKind = null; state.selectedId = null;
                     state.undoStack = []; state.redoStack = [];
-                    state.calibration = { p1: null, p2: null, refLength: 100, unit: 'mm', pxPerUnit: null };
-                    calLength.value = '100'; calUnit.value = 'mm';
+                    state.isDirty = false;
+                    state.calibration = { p1: null, p2: null, refLength: 100, unit: 'mm', customUnit: 'units', pxPerUnit: null, locked: false };
+                    calLength.value = '100'; calUnit.value = 'mm'; calCustomRow.classList.add('hidden');
                     emptyState.classList.remove('hidden');
                     btnProjSave.disabled = true; btnNewImg.disabled = true;
                     syncRotUI(); syncPerspUndoBtn(); recalculateScale();
@@ -4463,9 +4909,7 @@
                     const prev = out[out.length - 1];
                     if (Math.hypot(pts[i].x - prev.x, pts[i].y - prev.y) > 0.5) out.push(pts[i]);
                 }
-                if (out.length >= 2 && Math.hypot(out[out.length - 1].x - out[0].x, out[out.length - 1].y - out[0].y) < 0.5) {
-                    out.pop();
-                }
+                if (out.length >= 2 && Math.hypot(out[out.length - 1].x - out[0].x, out[out.length - 1].y - out[0].y) < 0.5) out.pop();
                 return out;
             }
 
@@ -4503,7 +4947,6 @@
                     return;
                 }
 
-                // Single-click free annotations & gauges
                 if (t === 'annot_text') {
                     openTextModal(
                         tr('txtModalTitle'), '',
@@ -4556,11 +4999,10 @@
                     state.selectedKind = 'tmpl'; state.selectedId = id; renderAllLists(); setTool('select'); return;
                 }
 
-                // Multi-point tools: check close-by-P1 for polygon
                 if ((t === 'polygon' || t === 'annot_poly') && state.activePoints.length >= 3) {
                     const p0s = imgToScreen(state.activePoints[0].x, state.activePoints[0].y);
                     const ps = imgToScreen(pt.x, pt.y);
-                    if (Math.hypot(p0s.x - ps.x, p0s.y - ps.y) <= 14) { finalizeDraft(); return; }
+                    if (Math.hypot(p0s.x - ps.x, p0s.y - ps.y) <= (lastTouchActive ? 22 : 14)) { finalizeDraft(); return; }
                 }
 
                 state.activePoints.push(pt);
@@ -4577,6 +5019,10 @@
                     state.calCollapsed = false; syncCalCollapseUI();
                     calLength.focus(); calLength.select();
                     showToast('Reference placed! Enter length and press Enter.', 'info');
+                } else if (t === 'crop' && state.activePoints.length === 2) {
+                    const [p1, p2] = state.activePoints;
+                    state.activePoints = [];
+                    applyCrop(p1, p2);
                 } else if (t === 'straighten' && state.activePoints.length === 2) {
                     const [p1, p2] = state.activePoints;
                     state.activePoints = [];
@@ -4614,6 +5060,16 @@
                             state.activePoints = []; state.selectedKind = 'meas'; state.selectedId = id; renderAllLists();
                         }
                     }
+                } else if (t === 'arc' && state.activePoints.length === 3) {
+                    if (!getArcData(state.activePoints[0], state.activePoints[1], state.activePoints[2])) {
+                        showToast(tr('collinear') + ' – please re-pick points.', 'warn');
+                        state.activePoints = [];
+                    } else {
+                        pushHistory();
+                        const n = state.measurements.filter(x => x.type === 'arc').length + 1, id = uid('m');
+                        state.measurements.push({ id, type: 'arc', name: `Arc ${n}`, points: [...state.activePoints], color: getNextColor(), visible: true });
+                        state.activePoints = []; state.selectedKind = 'meas'; state.selectedId = id; renderAllLists();
+                    }
                 } else if (t === 'angle' && state.activePoints.length === 3) {
                     pushHistory();
                     const n = state.measurements.filter(x => x.type === 'angle').length + 1, id = uid('m');
@@ -4650,8 +5106,7 @@
                     pushHistory();
                     const [p1, p2] = state.activePoints;
                     const rotDeg = Math.hypot(p2.y - p1.y, p2.x - p1.x) > 0.5
-                        ? normalizeDeg(Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI)
-                        : 0;
+                        ? normalizeDeg(Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI) : 0;
                     const n = state.templates.filter(x => x.type === 'fixedLine').length + 1, id = uid('t');
                     state.templates.push({
                         id, type: 'fixedLine', name: `${tr('defLineGauge')} ${n}`,
@@ -4694,13 +5149,202 @@
             }
 
             // -----------------------------------------------------------------
-            // 16. EVENT BINDINGS
+            // 16. POINTER LOGIC (SHARED BY MOUSE & 1-FINGER TOUCH)
+            // -----------------------------------------------------------------
+            function handlePointerDown(sx, sy, button = 0) {
+                if (!state.rotCanvas) return;
+                state.mouseScreen = { x: sx, y: sy };
+                state.mouseImg = screenToImage(sx, sy);
+                state.isMouseOver = true;
+
+                if (button === 1 || button === 2 || state.isSpacePressed || state.tool === 'pan') {
+                    state.isPanning = true;
+                    state.panStart = { x: sx - state.panX, y: sy - state.panY };
+                    updateCursor(); return;
+                }
+                if (button !== 0) return;
+
+                if (state.tool === 'select') {
+                    const lbl = findLabelAt(state.mouseImg);
+                    if (lbl && !isObjLocked(lbl.kind, lbl.id)) {
+                        state.selectedKind = lbl.kind; state.selectedId = lbl.id;
+                        switchTab(lbl.kind, false);
+                        state.dragSnapshotBefore = snapshot(); state.dragMoved = false;
+                        if (lbl.kind === 'meas') {
+                            const m = state.measurements.find(x => x.id === lbl.id);
+                            const off = m.labelOffset || { x: 0, y: 0 };
+                            state.dragHandle = { kind: 'label', targetKind: 'meas', id: m.id, noSnap: true, startX: state.mouseImg.x, startY: state.mouseImg.y, origOX: off.x, origOY: off.y };
+                        } else if (lbl.kind === 'annot') {
+                            const a = state.annotations.find(x => x.id === lbl.id);
+                            const anchor = a.type === 'callout' ? a.p2 : a.p1;
+                            state.dragHandle = { kind: 'label', targetKind: 'annot', id: a.id, noSnap: true, startX: state.mouseImg.x, startY: state.mouseImg.y, origX: anchor.x, origY: anchor.y };
+                        }
+                        updateCursor(); renderAllLists(); render(); return;
+                    }
+
+                    const h = findHandleAt(sx, sy);
+                    if (h) {
+                        state.dragSnapshotBefore = snapshot(); state.dragMoved = false;
+                        state.dragHandle = h;
+                        if (h.id) { state.selectedKind = h.kind; state.selectedId = h.id; switchTab(h.kind, false); }
+                        updateCursor(); renderAllLists(); render(); return;
+                    }
+
+                    const hit = findBodyAt(sx, sy);
+                    if (hit) {
+                        state.selectedKind = hit.kind; state.selectedId = hit.id;
+                        switchTab(hit.kind, false);
+                        if (hit.kind === 'tmpl' && !isObjLocked('tmpl', hit.id)) {
+                            const t = state.templates.find(x => x.id === hit.id);
+                            if (t && t.type === 'fixedLine') {
+                                state.dragSnapshotBefore = snapshot(); state.dragMoved = false;
+                                state.dragHandle = {
+                                    kind: 'tmpl', id: t.id, part: 'body', noSnap: true,
+                                    startX: state.mouseImg.x, startY: state.mouseImg.y,
+                                    origP1X: t.p1.x, origP1Y: t.p1.y
+                                };
+                                updateCursor(); renderAllLists(); render(); return;
+                            }
+                        }
+                    } else {
+                        state.selectedKind = null; state.selectedId = null;
+                    }
+                    renderAllLists(); render(); return;
+                }
+
+                const now = Date.now();
+                if (['polygon', 'path', 'annot_poly'].includes(state.tool) && state.lastDraftClickScreen) {
+                    if (now - state.lastDraftClickTime < 380 && Math.hypot(sx - state.lastDraftClickScreen.x, sy - state.lastDraftClickScreen.y) <= 3.5) {
+                        return;
+                    }
+                }
+                state.lastDraftClickScreen = { x: sx, y: sy };
+                state.lastDraftClickTime = now;
+
+                commitPoint(getEffectivePoint(state.mouseImg));
+            }
+
+            function handlePointerMove(sx, sy) {
+                if (!state.rotCanvas) return;
+                state.mouseScreen = { x: sx, y: sy };
+                state.mouseImg = screenToImage(sx, sy);
+
+                if (state.isPanning) {
+                    state.panX = sx - state.panStart.x;
+                    state.panY = sy - state.panStart.y;
+                    render(); return;
+                }
+
+                if (state.dragHandle) {
+                    const h = state.dragHandle;
+                    if (Math.hypot(state.mouseImg.x - (h.startX ?? state.mouseImg.x), state.mouseImg.y - (h.startY ?? state.mouseImg.y)) * state.zoom >= 2 || h.startX === undefined) {
+                        state.dragMoved = true;
+                    }
+                    const allowSnap = !h.noSnap && (h.kind !== 'tmpl' || h.part === 'p1' || h.part === 'p2' || h.part === 'center' || h.part === 'rotEnd');
+                    const snap = allowSnap ? findObjectSnap(state.mouseImg, h) : null;
+                    state.lastSnap = snap;
+                    const pt = snap ? { x: snap.x, y: snap.y } : { x: state.mouseImg.x, y: state.mouseImg.y };
+
+                    if (h.kind === 'label') {
+                        if (h.targetKind === 'meas') {
+                            const m = state.measurements.find(x => x.id === h.id);
+                            if (m) m.labelOffset = { x: h.origOX + (state.mouseImg.x - h.startX), y: h.origOY + (state.mouseImg.y - h.startY) };
+                        } else if (h.targetKind === 'annot') {
+                            const a = state.annotations.find(x => x.id === h.id);
+                            if (a) {
+                                const target = { x: h.origX + (state.mouseImg.x - h.startX), y: h.origY + (state.mouseImg.y - h.startY) };
+                                if (a.type === 'callout') a.p2 = target; else a.p1 = target;
+                            }
+                        }
+                    } else if (h.kind === 'origin') {
+                        state.origin = pt;
+                    } else if (h.kind === 'cal') {
+                        if (h.index === 0) state.calibration.p1 = pt; else state.calibration.p2 = pt;
+                        recalculateScale();
+                    } else if (h.kind === 'meas') {
+                        const m = state.measurements.find(x => x.id === h.id);
+                        if (m) m.points[h.index] = pt;
+                        renderMeasList();
+                    } else if (h.kind === 'annot') {
+                        const a = state.annotations.find(x => x.id === h.id);
+                        if (a) {
+                            if (h.part === 'poly') a.points[h.index] = pt;
+                            else if (h.part === 'p1') a.p1 = pt;
+                            else if (h.part === 'p2') a.p2 = pt;
+                        }
+                    } else if (h.kind === 'tmpl') {
+                        const t = state.templates.find(x => x.id === h.id);
+                        if (t) {
+                            if (h.part === 'center') { t.cx = pt.x; t.cy = pt.y; }
+                            else if (h.part === 'rot') t.rotDeg = normalizeDeg(Math.atan2(pt.y - t.cy, pt.x - t.cx) * 180 / Math.PI);
+                            else if (h.part === 'rotP1') t.rotDeg = normalizeDeg(Math.atan2(pt.y - t.p1.y, pt.x - t.p1.x) * 180 / Math.PI);
+                            else if (h.part === 'rotEnd') {
+                                const tgt = (!snap && (state.angleSnap || state.isShiftPressed) && !state.isCtrlPressed)
+                                    ? applyAngleSnap(t.p1, pt) : pt;
+                                if (Math.hypot(tgt.y - t.p1.y, tgt.x - t.p1.x) > 0.5) {
+                                    t.rotDeg = normalizeDeg(Math.atan2(tgt.y - t.p1.y, tgt.x - t.p1.x) * 180 / Math.PI);
+                                }
+                            }
+                            else if (h.part === 'body') t.p1 = { x: h.origP1X + (state.mouseImg.x - h.startX), y: h.origP1Y + (state.mouseImg.y - h.startY) };
+                            else if (h.part === 'p1') t.p1 = pt;
+                            else if (h.part === 'p2') t.p2 = pt;
+                            renderTmplList();
+                        }
+                    }
+                    render(); return;
+                }
+
+                if (state.isMouseOver) {
+                    if (state.tool === 'select') {
+                        state.hoveredHandle = findHandleAt(sx, sy) || findLabelAt(state.mouseImg);
+                        updateCursor();
+                        state.lastSnap = null;
+                    } else {
+                        state.lastSnap = findObjectSnap(state.mouseImg);
+                    }
+                    render();
+                }
+            }
+
+            function handlePointerUp() {
+                if (state.isPanning) { state.isPanning = false; updateCursor(); }
+                if (state.dragHandle) {
+                    if (state.dragMoved && state.dragSnapshotBefore && state.dragSnapshotBefore !== snapshot()) {
+                        pushHistory(state.dragSnapshotBefore);
+                    }
+                    state.dragHandle = null; state.dragSnapshotBefore = null; state.dragMoved = false;
+                    updateCursor(); render();
+                }
+            }
+
+            function handleDoubleTapOrClick(sx, sy) {
+                if (!state.rotCanvas) return;
+                const imgPt = screenToImage(sx, sy);
+                if (state.tool === 'polygon' || state.tool === 'path' || state.tool === 'annot_poly') {
+                    finalizeDraft();
+                    return;
+                }
+                if (state.tool === 'select') {
+                    const lbl = findLabelAt(imgPt);
+                    if (lbl && lbl.kind === 'annot') {
+                        const a = state.annotations.find(x => x.id === lbl.id);
+                        if (a && (a.type === 'callout' || a.type === 'text')) { editAnnotationText(a); return; }
+                    }
+                    const h = findHandleAt(sx, sy);
+                    if (h && h.kind === 'annot') {
+                        const a = state.annotations.find(x => x.id === h.id);
+                        if (a && a.type === 'marker') { editAnnotationText(a); return; }
+                    }
+                }
+            }
+
+            // -----------------------------------------------------------------
+            // 17. EVENT BINDINGS
             // -----------------------------------------------------------------
             function bindEvents() {
                 if (window.ResizeObserver) new ResizeObserver(resizeCanvas).observe(canvasStage);
                 window.addEventListener('resize', resizeCanvas);
 
-                // File open & project load/save
                 btnOpenFile.addEventListener('click', () => fileInput.click());
                 $('btn-empty-upload').addEventListener('click', () => fileInput.click());
                 fileInput.addEventListener('change', e => {
@@ -4719,7 +5363,7 @@
                 btnProjSave.addEventListener('click', saveProject);
                 btnNewImg.addEventListener('click', removeCurrentImage);
 
-                // Ctrl+V paste (double-checked: items AND files fallback)
+                // Ctrl+V paste (items AND files fallback)
                 window.addEventListener('paste', e => {
                     const cb = e.clipboardData || window.clipboardData;
                     if (!cb) return;
@@ -4745,7 +5389,6 @@
                     }
                 });
 
-                // Drag & drop
                 canvasStage.addEventListener('dragover', e => { e.preventDefault(); dragOverlay.classList.remove('hidden'); });
                 canvasStage.addEventListener('dragleave', e => { if (!canvasStage.contains(e.relatedTarget)) dragOverlay.classList.add('hidden'); });
                 canvasStage.addEventListener('drop', e => {
@@ -4755,7 +5398,6 @@
                     }
                 });
 
-                // Topbar buttons
                 btnUndo.addEventListener('click', undo);
                 btnRedo.addEventListener('click', redo);
                 btnOsnapTop.addEventListener('click', () => { state.osnap = !state.osnap; btnOsnapTop.classList.toggle('is-active', state.osnap); render(); });
@@ -4783,37 +5425,50 @@
                 });
                 btnToggleSidebar.addEventListener('click', () => setSidebarOpen(!state.sidebarOpen));
 
-                // Sidebar tabs
                 document.querySelectorAll('.stab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab, true)));
-
-                // Tool buttons (rail + annot grid + gauge grid)
                 document.querySelectorAll('.rail-btn, #annot-tool-grid .tchip, #tmpl-tool-grid .tchip').forEach(b => {
                     b.addEventListener('click', () => { if (b.dataset.tool) setTool(b.dataset.tool); });
                 });
 
-                // Draft bar
                 $('btn-draft-undo').addEventListener('click', () => { state.activePoints.pop(); updateDraftBar(); updateHint(); render(); });
                 $('btn-draft-finish').addEventListener('click', finalizeDraft);
                 $('btn-draft-cancel').addEventListener('click', () => { state.activePoints = []; updateDraftBar(); updateHint(); render(); });
 
                 // Calibration
-                calHeaderToggle.addEventListener('click', () => { state.calCollapsed = !state.calCollapsed; syncCalCollapseUI(); });
+                calHeaderToggle.addEventListener('click', e => {
+                    if (e.target.closest('#btn-cal-lock')) return;
+                    state.calCollapsed = !state.calCollapsed; syncCalCollapseUI();
+                });
+                btnCalLock.addEventListener('click', e => {
+                    e.stopPropagation();
+                    state.calibration.locked = !state.calibration.locked;
+                    syncCalCollapseUI();
+                    render();
+                });
                 $('btn-apply-cal').addEventListener('click', () => applyCalFromInput(true));
                 calLength.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyCalFromInput(true); calLength.blur(); } });
-                calUnit.addEventListener('change', () => { pushHistory(); state.calibration.unit = calUnit.value; recalculateScale(); renderAllLists(); render(); });
+                calUnit.addEventListener('change', () => {
+                    pushHistory();
+                    state.calibration.unit = calUnit.value;
+                    calCustomRow.classList.toggle('hidden', calUnit.value !== 'custom');
+                    recalculateScale(); renderAllLists(); render();
+                });
+                calCustomUnit.addEventListener('input', () => {
+                    state.calibration.customUnit = calCustomUnit.value.trim() || 'u';
+                    recalculateScale(); renderAllLists(); render();
+                });
                 chkShowRef.addEventListener('change', () => { state.showRef = chkShowRef.checked; render(); });
 
-                // Circle 2-pt / 3-pt
                 btnDia2.addEventListener('click', () => { state.diameterMode = '2pt'; state.activePoints = []; btnDia2.classList.add('active'); btnDia3.classList.remove('active'); updateHint(); render(); });
                 btnDia3.addEventListener('click', () => { state.diameterMode = '3pt'; state.activePoints = []; btnDia3.classList.add('active'); btnDia2.classList.remove('active'); updateHint(); render(); });
 
-                // Measurements bulk actions
+                // Measurements bulk actions (skip locked items!)
                 btnToggleAllVis.addEventListener('click', () => { const target = !state.measurements.some(m => m.visible); state.measurements.forEach(m => m.visible = target); renderMeasList(); render(); });
                 btnClearAll.addEventListener('click', () => {
-                    if (!state.measurements.length) return;
+                    if (!state.measurements.some(m => !m.locked)) { showToast('All measurements are locked.', 'warn'); return; }
                     openConfirm(tr('clearMeasTitle'), tr('clearMeasText'), tr('clearAllBtn'), () => {
-                        pushHistory(); state.measurements = [];
-                        if (state.selectedKind === 'meas') { state.selectedKind = null; state.selectedId = null; }
+                        pushHistory(); state.measurements = state.measurements.filter(m => m.locked);
+                        if (state.selectedKind === 'meas' && !state.measurements.some(m => m.id === state.selectedId)) { state.selectedKind = null; state.selectedId = null; }
                         renderAllLists(); render();
                     });
                 });
@@ -4826,15 +5481,15 @@
                 document.querySelectorAll('.an-sw').forEach(s => s.addEventListener('click', () => { state.annotColor = s.dataset.color; annotColorIn.value = s.dataset.color; }));
                 annotFillChk.addEventListener('change', () => { state.annotFill = annotFillChk.checked; });
                 annotFillOp.addEventListener('input', () => { state.annotFillOp = parseInt(annotFillOp.value, 10) / 100; annotFillOpVal.textContent = `${annotFillOp.value}%`; });
-                projectNotes.addEventListener('input', () => { state.notes = projectNotes.value; });
+                projectNotes.addEventListener('input', () => { state.notes = projectNotes.value; state.isDirty = true; });
                 $('btn-notes-copy').addEventListener('click', () => { if (projectNotes.value) copyTextSafe(projectNotes.value, 'Notes copied.'); });
                 $('btn-notes-clear').addEventListener('click', () => { if (!projectNotes.value) return; pushHistory(); state.notes = ''; projectNotes.value = ''; });
                 btnAnnotAllVis.addEventListener('click', () => { const target = !state.annotations.some(a => a.visible); state.annotations.forEach(a => a.visible = target); renderAnnotList(); render(); });
                 btnAnnotClear.addEventListener('click', () => {
-                    if (!state.annotations.length) return;
+                    if (!state.annotations.some(a => !a.locked)) { showToast('All notes are locked.', 'warn'); return; }
                     openConfirm(tr('clearAnnotTitle'), tr('clearAnnotText'), tr('clearAllBtn'), () => {
-                        pushHistory(); state.annotations = [];
-                        if (state.selectedKind === 'annot') { state.selectedKind = null; state.selectedId = null; }
+                        pushHistory(); state.annotations = state.annotations.filter(a => a.locked);
+                        if (state.selectedKind === 'annot' && !state.annotations.some(a => a.id === state.selectedId)) { state.selectedKind = null; state.selectedId = null; }
                         renderAllLists(); render();
                     });
                 });
@@ -4846,16 +5501,19 @@
                 });
                 btnTmplAllVis.addEventListener('click', () => { const target = !state.templates.some(t => t.visible); state.templates.forEach(t => t.visible = target); renderTmplList(); render(); });
                 btnTmplClear.addEventListener('click', () => {
-                    if (!state.templates.length) return;
+                    if (!state.templates.some(t => !t.locked)) { showToast('All gauges are locked.', 'warn'); return; }
                     openConfirm(tr('clearTmplTitle'), tr('clearTmplText'), tr('clearAllBtn'), () => {
-                        pushHistory(); state.templates = [];
-                        if (state.selectedKind === 'tmpl') { state.selectedKind = null; state.selectedId = null; }
+                        pushHistory(); state.templates = state.templates.filter(t => t.locked);
+                        if (state.selectedKind === 'tmpl' && !state.templates.some(t => t.id === state.selectedId)) { state.selectedKind = null; state.selectedId = null; }
                         renderAllLists(); render();
                     });
                 });
 
-                // Image tab: rotation, perspective, filters
+                // Image tab: rotation, crop, flip, perspective, filters
                 $('btn-straighten-quick').addEventListener('click', () => setTool('straighten'));
+                $('btn-crop-tool').addEventListener('click', () => setTool('crop'));
+                $('btn-flip-h').addEventListener('click', () => flipImage('h'));
+                $('btn-flip-v').addEventListener('click', () => flipImage('v'));
                 rotSlider.addEventListener('pointerdown', () => { if (state.baseImg && !rotSliderSnap) rotSliderSnap = snapshot(); });
                 rotSlider.addEventListener('input', () => {
                     if (!state.baseImg) return;
@@ -4887,7 +5545,7 @@
                 chkInvert.addEventListener('change', () => { state.invert = chkInvert.checked; render(); });
                 $('btn-filter-reset').addEventListener('click', () => { state.brightness = 100; state.contrast = 100; state.invert = false; syncFilterUI(); render(); });
 
-                // View tab: grid, style, magnifier
+                // View tab
                 gridStepIn.addEventListener('change', () => { const v = parseNum(gridStepIn.value); if (v > 0) { state.gridStep = v; render(); } });
                 $('btn-grid-half').addEventListener('click', () => { state.gridStep = Math.max(0.1, state.gridStep / 2); gridStepIn.value = String(state.gridStep); render(); });
                 $('btn-grid-dbl').addEventListener('click', () => { state.gridStep = state.gridStep * 2; gridStepIn.value = String(state.gridStep); render(); });
@@ -4911,7 +5569,6 @@
                     setMagZoom(opts[(opts.indexOf(state.magZoom) + 1) % opts.length]);
                 });
 
-                // Export footer
                 $('btn-export-png').addEventListener('click', exportPNG);
                 $('btn-export-csv').addEventListener('click', exportCSV);
                 $('btn-copy-csv').addEventListener('click', () => {
@@ -4940,7 +5597,7 @@
                 $('persp-cancel').addEventListener('click', () => { perspModal.classList.add('hidden'); pendingPerspPts = null; render(); });
                 $('persp-apply').addEventListener('click', applyPerspectiveRectify);
 
-                // Canvas mouse & wheel
+                // Mouse events
                 canvas.addEventListener('contextmenu', e => e.preventDefault());
                 canvas.addEventListener('wheel', e => {
                     if (!state.rotCanvas) return;
@@ -4950,228 +5607,146 @@
                 }, { passive: false });
 
                 canvas.addEventListener('dblclick', e => {
-                    if (!state.rotCanvas) return;
                     const r = canvasStage.getBoundingClientRect();
-                    const imgPt = screenToImage(e.clientX - r.left, e.clientY - r.top);
-                    if (state.tool === 'polygon' || state.tool === 'path' || state.tool === 'annot_poly') {
-                        finalizeDraft();
-                        return;
-                    }
-                    if (state.tool === 'select') {
-                        const lbl = findLabelAt(imgPt);
-                        if (lbl && lbl.kind === 'annot') {
-                            const a = state.annotations.find(x => x.id === lbl.id);
-                            if (a && (a.type === 'callout' || a.type === 'text')) { editAnnotationText(a); return; }
-                        }
-                        const h = findHandleAt(e.clientX - r.left, e.clientY - r.top);
-                        if (h && h.kind === 'annot') {
-                            const a = state.annotations.find(x => x.id === h.id);
-                            if (a && a.type === 'marker') { editAnnotationText(a); return; }
-                        }
-                    }
+                    handleDoubleTapOrClick(e.clientX - r.left, e.clientY - r.top);
                 });
-
                 canvas.addEventListener('mousedown', e => {
-                    if (!state.rotCanvas) return;
+                    lastTouchActive = false;
                     const r = canvasStage.getBoundingClientRect();
-                    const sx = e.clientX - r.left, sy = e.clientY - r.top;
-                    state.mouseScreen = { x: sx, y: sy };
-                    state.mouseImg = screenToImage(sx, sy);
-
-                    if (e.button === 1 || e.button === 2 || state.isSpacePressed || state.tool === 'pan') {
-                        state.isPanning = true;
-                        state.panStart = { x: sx - state.panX, y: sy - state.panY };
-                        updateCursor(); return;
-                    }
-                    if (e.button !== 0) return;
-
-                    if (state.tool === 'select') {
-                        // 1. Labels / free text / callout boxes (no snap, exact grab offset!)
-                        const lbl = findLabelAt(state.mouseImg);
-                        if (lbl) {
-                            state.selectedKind = lbl.kind; state.selectedId = lbl.id;
-                            switchTab(lbl.kind, false);
-                            state.dragSnapshotBefore = snapshot(); state.dragMoved = false;
-                            if (lbl.kind === 'meas') {
-                                const m = state.measurements.find(x => x.id === lbl.id);
-                                const off = m.labelOffset || { x: 0, y: 0 };
-                                state.dragHandle = { kind: 'label', targetKind: 'meas', id: m.id, noSnap: true, startX: state.mouseImg.x, startY: state.mouseImg.y, origOX: off.x, origOY: off.y };
-                            } else if (lbl.kind === 'annot') {
-                                const a = state.annotations.find(x => x.id === lbl.id);
-                                const anchor = a.type === 'callout' ? a.p2 : a.p1;
-                                state.dragHandle = { kind: 'label', targetKind: 'annot', id: a.id, noSnap: true, startX: state.mouseImg.x, startY: state.mouseImg.y, origX: anchor.x, origY: anchor.y };
-                            }
-                            updateCursor(); renderAllLists(); render(); return;
-                        }
-
-                        // 2. Control handles
-                        const h = findHandleAt(sx, sy);
-                        if (h) {
-                            state.dragSnapshotBefore = snapshot(); state.dragMoved = false;
-                            state.dragHandle = h;
-                            if (h.id) { state.selectedKind = h.kind; state.selectedId = h.id; switchTab(h.kind, false); }
-                            updateCursor(); renderAllLists(); render(); return;
-                        }
-
-                        // 3. Object bodies (including fixedLine gauge body)
-                        const hit = findBodyAt(sx, sy);
-                        if (hit) {
-                            state.selectedKind = hit.kind; state.selectedId = hit.id;
-                            switchTab(hit.kind, false);
-                            if (hit.kind === 'tmpl') {
-                                const t = state.templates.find(x => x.id === hit.id);
-                                if (t && t.type === 'fixedLine') {
-                                    state.dragSnapshotBefore = snapshot(); state.dragMoved = false;
-                                    state.dragHandle = {
-                                        kind: 'tmpl', id: t.id, part: 'body', noSnap: true,
-                                        startX: state.mouseImg.x, startY: state.mouseImg.y,
-                                        origP1X: t.p1.x, origP1Y: t.p1.y
-                                    };
-                                    updateCursor(); renderAllLists(); render(); return;
-                                }
-                            }
-                        } else {
-                            state.selectedKind = null; state.selectedId = null;
-                        }
-                        renderAllLists(); render(); return;
-                    }
-
-                    // Drafting click: guard against duplicate endpoint on dblclick
-                    const now = Date.now();
-                    if (['polygon', 'path', 'annot_poly'].includes(state.tool) && state.lastDraftClickScreen) {
-                        if (now - state.lastDraftClickTime < 380 && Math.hypot(sx - state.lastDraftClickScreen.x, sy - state.lastDraftClickScreen.y) <= 3.5) {
-                            return;
-                        }
-                    }
-                    state.lastDraftClickScreen = { x: sx, y: sy };
-                    state.lastDraftClickTime = now;
-
-                    commitPoint(getEffectivePoint(state.mouseImg));
+                    handlePointerDown(e.clientX - r.left, e.clientY - r.top, e.button);
                 });
-
                 window.addEventListener('mousemove', e => {
-                    if (!state.rotCanvas) return;
-                    const r = canvasStage.getBoundingClientRect();
-                    const sx = e.clientX - r.left, sy = e.clientY - r.top;
-                    state.mouseScreen = { x: sx, y: sy };
-                    state.mouseImg = screenToImage(sx, sy);
-
-                    if (state.isPanning) {
-                        state.panX = sx - state.panStart.x;
-                        state.panY = sy - state.panStart.y;
-                        render(); return;
-                    }
-
-                    if (state.dragHandle) {
-                        const h = state.dragHandle;
-                        if (Math.hypot(state.mouseImg.x - (h.startX ?? state.mouseImg.x), state.mouseImg.y - (h.startY ?? state.mouseImg.y)) * state.zoom >= 2 || h.startX === undefined) {
-                            state.dragMoved = true;
-                        }
-                        const allowSnap = !h.noSnap && (h.kind !== 'tmpl' || h.part === 'p1' || h.part === 'p2' || h.part === 'center' || h.part === 'rotEnd');
-                        const snap = allowSnap ? findObjectSnap(state.mouseImg, h) : null;
-                        state.lastSnap = snap;
-                        const pt = snap ? { x: snap.x, y: snap.y } : { x: state.mouseImg.x, y: state.mouseImg.y };
-
-                        if (h.kind === 'label') {
-                            if (h.targetKind === 'meas') {
-                                const m = state.measurements.find(x => x.id === h.id);
-                                if (m) m.labelOffset = { x: h.origOX + (state.mouseImg.x - h.startX), y: h.origOY + (state.mouseImg.y - h.startY) };
-                            } else if (h.targetKind === 'annot') {
-                                const a = state.annotations.find(x => x.id === h.id);
-                                if (a) {
-                                    const target = { x: h.origX + (state.mouseImg.x - h.startX), y: h.origY + (state.mouseImg.y - h.startY) };
-                                    if (a.type === 'callout') a.p2 = target; else a.p1 = target;
-                                }
-                            }
-                        } else if (h.kind === 'origin') {
-                            state.origin = pt;
-                        } else if (h.kind === 'cal') {
-                            if (h.index === 0) state.calibration.p1 = pt; else state.calibration.p2 = pt;
-                            recalculateScale();
-                        } else if (h.kind === 'meas') {
-                            const m = state.measurements.find(x => x.id === h.id);
-                            if (m) m.points[h.index] = pt;
-                            renderMeasList();
-                        } else if (h.kind === 'annot') {
-                            const a = state.annotations.find(x => x.id === h.id);
-                            if (a) {
-                                if (h.part === 'poly') a.points[h.index] = pt;
-                                else if (h.part === 'p1') a.p1 = pt;
-                                else if (h.part === 'p2') a.p2 = pt;
-                            }
-                        } else if (h.kind === 'tmpl') {
-                            const t = state.templates.find(x => x.id === h.id);
-                            if (t) {
-                                if (h.part === 'center') { t.cx = pt.x; t.cy = pt.y; }
-                                else if (h.part === 'rot') t.rotDeg = normalizeDeg(Math.atan2(pt.y - t.cy, pt.x - t.cx) * 180 / Math.PI);
-                                else if (h.part === 'rotP1') t.rotDeg = normalizeDeg(Math.atan2(pt.y - t.p1.y, pt.x - t.p1.x) * 180 / Math.PI);
-                                else if (h.part === 'rotEnd') {
-                                    const tgt = (!snap && (state.angleSnap || state.isShiftPressed) && !state.isCtrlPressed)
-                                        ? applyAngleSnap(t.p1, pt) : pt;
-                                    if (Math.hypot(tgt.y - t.p1.y, tgt.x - t.p1.x) > 0.5) {
-                                        t.rotDeg = normalizeDeg(Math.atan2(tgt.y - t.p1.y, tgt.x - t.p1.x) * 180 / Math.PI);
-                                    }
-                                }
-                                else if (h.part === 'body') t.p1 = { x: h.origP1X + (state.mouseImg.x - h.startX), y: h.origP1Y + (state.mouseImg.y - h.startY) };
-                                else if (h.part === 'p1') t.p1 = pt;
-                                else if (h.part === 'p2') t.p2 = pt;
-                                renderTmplList();
-                            }
-                        }
-                        render(); return;
-                    }
-
-                    if (state.isMouseOver) {
-                        if (state.tool === 'select') {
-                            state.hoveredHandle = findHandleAt(sx, sy) || findLabelAt(state.mouseImg);
-                            updateCursor();
-                            state.lastSnap = null;
-                        } else {
-                            state.lastSnap = findObjectSnap(state.mouseImg);
-                        }
-                        render();
+                    if (state.isPanning || state.dragHandle || state.isMouseOver) {
+                        const r = canvasStage.getBoundingClientRect();
+                        handlePointerMove(e.clientX - r.left, e.clientY - r.top);
                     }
                 });
-
-                window.addEventListener('mouseup', () => {
-                    if (state.isPanning) { state.isPanning = false; updateCursor(); }
-                    if (state.dragHandle) {
-                        if (state.dragMoved && state.dragSnapshotBefore && state.dragSnapshotBefore !== snapshot()) {
-                            pushHistory(state.dragSnapshotBefore);
-                        }
-                        state.dragHandle = null; state.dragSnapshotBefore = null; state.dragMoved = false;
-                        updateCursor(); render();
-                    }
-                });
-
+                window.addEventListener('mouseup', handlePointerUp);
                 canvas.addEventListener('mouseenter', () => { state.isMouseOver = true; render(); });
                 canvas.addEventListener('mouseleave', () => { state.isMouseOver = false; state.lastSnap = null; updateMagnifier(); updateStatusbar(); });
 
-                // Two-finger pinch zoom on touchscreens
+                // Touch events:
+                // - Placement tools: 1-finger touch/drag aims with magnifier & crosshair; releasing places ONE point.
+                // - Select / Pan: 1-finger drags immediately.
+                // - 2-finger: pinch-zoom & pan (cancels any active aim/drag without placing a point).
                 canvas.addEventListener('touchstart', e => {
-                    if (e.touches.length === 2) {
-                        e.preventDefault();
+                    if (!state.rotCanvas) return;
+                    lastTouchActive = true;
+                    e.preventDefault();
+                    const r = canvasStage.getBoundingClientRect();
+                    if (e.touches.length === 1) {
+                        const t = e.touches[0];
+                        const sx = t.clientX - r.left, sy = t.clientY - r.top;
+                        oneFingerDownPos = { x: sx, y: sy };
+                        oneFingerMoved = false;
+
+                        if (state.tool !== 'select' && state.tool !== 'pan' && !state.isSpacePressed) {
+                            isTouchAiming = true;
+                            touchAimPos = { x: sx, y: sy };
+                            state.isMouseOver = true;
+                            state.mouseScreen = { x: sx, y: sy };
+                            state.mouseImg = screenToImage(sx, sy);
+                            state.lastSnap = findObjectSnap(state.mouseImg);
+                            render();
+                        } else {
+                            isTouchAiming = false;
+                            touchAimPos = null;
+                            handlePointerDown(sx, sy, 0);
+                        }
+                    } else if (e.touches.length === 2) {
+                        // Cancel any active 1-finger aim or drag cleanly without committing a point or undo
+                        isTouchAiming = false; touchAimPos = null;
+                        state.dragHandle = null; state.dragSnapshotBefore = null; state.dragMoved = false;
+                        state.isPanning = false;
                         const [t1, t2] = [e.touches[0], e.touches[1]];
                         pinchLastDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
                         pinchLastMid = { x: (t1.clientX + t2.clientX) / 2, y: (t1.clientY + t2.clientY) / 2 };
+                        render();
                     }
                 }, { passive: false });
+
                 canvas.addEventListener('touchmove', e => {
-                    if (e.touches.length === 2 && pinchLastDist > 0 && state.rotCanvas) {
-                        e.preventDefault();
+                    if (!state.rotCanvas) return;
+                    e.preventDefault();
+                    const r = canvasStage.getBoundingClientRect();
+                    if (e.touches.length === 1 && pinchLastDist === 0) {
+                        const t = e.touches[0];
+                        const sx = t.clientX - r.left, sy = t.clientY - r.top;
+                        if (oneFingerDownPos && Math.hypot(sx - oneFingerDownPos.x, sy - oneFingerDownPos.y) > 5) {
+                            oneFingerMoved = true;
+                        }
+                        if (isTouchAiming) {
+                            touchAimPos = { x: sx, y: sy };
+                            state.mouseScreen = { x: sx, y: sy };
+                            state.mouseImg = screenToImage(sx, sy);
+                            state.lastSnap = findObjectSnap(state.mouseImg);
+                            render();
+                        } else {
+                            handlePointerMove(sx, sy);
+                        }
+                    } else if (e.touches.length === 2 && pinchLastDist > 0) {
                         const [t1, t2] = [e.touches[0], e.touches[1]];
                         const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
                         const mid = { x: (t1.clientX + t2.clientX) / 2, y: (t1.clientY + t2.clientY) / 2 };
-                        const r = canvasStage.getBoundingClientRect();
                         state.panX += mid.x - pinchLastMid.x;
                         state.panY += mid.y - pinchLastMid.y;
                         zoomBy(dist / pinchLastDist, mid.x - r.left, mid.y - r.top);
                         pinchLastDist = dist; pinchLastMid = mid;
                     }
                 }, { passive: false });
-                canvas.addEventListener('touchend', e => { if (e.touches.length < 2) { pinchLastDist = 0; pinchLastMid = null; } });
 
-                // Keyboard shortcuts (single-letter keys strictly blocked when Ctrl/Cmd/Alt pressed!)
+                canvas.addEventListener('touchend', e => {
+                    if (e.touches.length === 0) {
+                        if (isTouchAiming && pinchLastDist === 0 && touchAimPos) {
+                            const { x: sx, y: sy } = touchAimPos;
+                            isTouchAiming = false;
+                            touchAimPos = null;
+                            const now = Date.now();
+                            const isQuickDbl = !oneFingerMoved && lastTapPos && (now - lastTapTime < 350) &&
+                                Math.hypot(sx - lastTapPos.x, sy - lastTapPos.y) <= 22;
+
+                            if (isQuickDbl && ['polygon', 'path', 'annot_poly'].includes(state.tool)) {
+                                lastTapTime = 0; lastTapPos = null;
+                                handleDoubleTapOrClick(sx, sy);
+                            } else {
+                                state.mouseScreen = { x: sx, y: sy };
+                                state.mouseImg = screenToImage(sx, sy);
+                                commitPoint(getEffectivePoint(state.mouseImg));
+                                if (!oneFingerMoved) {
+                                    lastTapTime = now; lastTapPos = { x: sx, y: sy };
+                                } else {
+                                    lastTapTime = 0; lastTapPos = null;
+                                }
+                            }
+                        } else {
+                            handlePointerUp();
+                            if (pinchLastDist === 0 && !oneFingerMoved && oneFingerDownPos) {
+                                const now = Date.now();
+                                if (lastTapPos && now - lastTapTime < 350 && Math.hypot(oneFingerDownPos.x - lastTapPos.x, oneFingerDownPos.y - lastTapPos.y) <= 22) {
+                                    handleDoubleTapOrClick(oneFingerDownPos.x, oneFingerDownPos.y);
+                                    lastTapTime = 0; lastTapPos = null;
+                                } else {
+                                    lastTapTime = now; lastTapPos = { ...oneFingerDownPos };
+                                }
+                            }
+                        }
+                        pinchLastDist = 0; pinchLastMid = null;
+                        oneFingerDownPos = null; oneFingerMoved = false;
+                        state.isMouseOver = false; updateMagnifier(); render();
+                    } else if (e.touches.length < 2) {
+                        pinchLastDist = 0; pinchLastMid = null;
+                    }
+                });
+
+                canvas.addEventListener('touchcancel', () => {
+                    isTouchAiming = false; touchAimPos = null;
+                    handlePointerUp();
+                    pinchLastDist = 0; pinchLastMid = null;
+                    oneFingerDownPos = null; oneFingerMoved = false;
+                    state.isMouseOver = false; updateMagnifier(); render();
+                });
+
+                // Keyboard shortcuts
                 window.addEventListener('keydown', e => {
                     if (e.key === 'Control') { state.isCtrlPressed = true; render(); }
                     if (e.key === 'Shift') { state.isShiftPressed = true; render(); }
@@ -5184,7 +5759,18 @@
 
                     if (mod && key === 'z' && !e.shiftKey) { e.preventDefault(); undo(); return; }
                     if (mod && (key === 'y' || (key === 'z' && e.shiftKey))) { e.preventDefault(); redo(); return; }
+                    if (mod && key === 'd' && state.selectedKind && state.selectedId && state.selectedKind !== 'origin') {
+                        e.preventDefault();
+                        duplicateObject(state.selectedKind, state.selectedId);
+                        return;
+                    }
                     if (mod || e.altKey) return;
+
+                    const step = e.shiftKey ? 10 : 1;
+                    if (e.key === 'ArrowLeft' && state.selectedId) { e.preventDefault(); nudgeSelected(-step, 0); return; }
+                    if (e.key === 'ArrowRight' && state.selectedId) { e.preventDefault(); nudgeSelected(step, 0); return; }
+                    if (e.key === 'ArrowUp' && state.selectedId) { e.preventDefault(); nudgeSelected(0, -step); return; }
+                    if (e.key === 'ArrowDown' && state.selectedId) { e.preventDefault(); nudgeSelected(0, step); return; }
 
                     if (e.code === 'Space' && !state.isSpacePressed) { e.preventDefault(); state.isSpacePressed = true; updateCursor(); }
                     else if (e.key === 'Escape') { state.activePoints = []; updateDraftBar(); updateHint(); render(); }
@@ -5193,6 +5779,7 @@
                     else if (key === 'k') setTool('calibrate');
                     else if (key === 'd') setTool('distance');
                     else if (key === 'o') setTool('diameter');
+                    else if (key === 'a') setTool('arc');
                     else if (key === 'w') setTool('angle');
                     else if (key === '4') setTool('angle4');
                     else if (key === 'n') setTool('perp');
@@ -5201,6 +5788,7 @@
                     else if (key === 'u') setTool('origin');
                     else if (key === 'r') setTool('straighten');
                     else if (key === 'e') setTool('perspective');
+                    else if (key === 'x') setTool('crop');
                     else if (key === 'c') setTool('annot_callout');
                     else if (key === 't') setTool('annot_text');
                     else if (key === 'v') setTool('select');
@@ -5216,20 +5804,29 @@
                     if (e.code === 'Space') { state.isSpacePressed = false; updateCursor(); }
                 });
 
-                // Prevent stuck modifier keys when switching windows/tabs
                 window.addEventListener('blur', () => {
                     state.isCtrlPressed = false;
                     state.isShiftPressed = false;
                     state.isSpacePressed = false;
                     state.isPanning = false;
                     state.dragHandle = null;
+                    isTouchAiming = false;
+                    touchAimPos = null;
                     updateCursor();
                     render();
+                });
+
+                // Warn before closing or reloading tab with unsaved changes
+                window.addEventListener('beforeunload', e => {
+                    if (state.baseImg && state.isDirty) {
+                        e.preventDefault();
+                        e.returnValue = '';
+                    }
                 });
             }
 
             // -----------------------------------------------------------------
-            // 17. BOOTSTRAP
+            // 18. BOOTSTRAP
             // -----------------------------------------------------------------
             window.addEventListener('DOMContentLoaded', () => {
                 bindEvents();
