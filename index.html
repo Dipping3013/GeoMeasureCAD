@@ -72,6 +72,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .rail-btn.active-cal{background:var(--amb2);color:#fff;border-color:rgba(251,191,36,.55)}
 .rail-btn.active-rot{background:#7c3aed;color:#fff;border-color:rgba(167,139,250,.55)}
 .rail-btn.active-annot{background:#b91c1c;color:#fff;border-color:rgba(248,113,113,.65)}
+.rail-btn.active-count{background:#047857;color:#fff;border-color:rgba(52,211,153,.6)}
 .rail-sep{width:100%;height:1px;background:var(--bd);margin:3px 0;flex-shrink:0;opacity:.85}
 
 .canvas-stage{flex:1;min-width:0;position:relative;overflow:hidden;background-color:var(--bg-ws);background-image:linear-gradient(45deg,#10192d 25%,transparent 25%),linear-gradient(-45deg,#10192d 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#10192d 75%),linear-gradient(-45deg,transparent 75%,#10192d 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}
@@ -85,10 +86,13 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .hint-dot.red{background:var(--red);box-shadow:0 0 8px var(--red)}
 .hint-dot.emerald{background:var(--em);box-shadow:0 0 8px var(--em)}
 
-.canvas-mode-bar{display:inline-flex;align-items:center;gap:2px;pointer-events:auto;background:rgba(15,23,42,.94);border:1px solid rgba(56,189,248,.45);backdrop-filter:blur(6px);border-radius:999px;padding:2px 3px;box-shadow:0 6px 18px rgba(0,0,0,.42)}
-.canvas-mode-bar button{height:22px;padding:0 9px;border-radius:999px;font-size:10.5px;font-weight:600;color:var(--mut);white-space:nowrap}
+.canvas-mode-bar{display:inline-flex;align-items:center;gap:2px;pointer-events:auto;background:rgba(15,23,42,.94);border:1px solid rgba(56,189,248,.45);backdrop-filter:blur(6px);border-radius:999px;padding:2px 3px;box-shadow:0 6px 18px rgba(0,0,0,.42);max-width:100%;overflow-x:auto}
+.canvas-mode-bar button{height:22px;padding:0 9px;border-radius:999px;font-size:10.5px;font-weight:600;color:var(--mut);white-space:nowrap;display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
 .canvas-mode-bar button:hover{color:#fff;background:rgba(148,163,184,.14)}
 .canvas-mode-bar button.active{background:var(--acc2);color:#fff}
+.canvas-mode-bar button.active-em{background:#047857;color:#fff}
+.cnt-swatch{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0;border:1px solid rgba(255,255,255,.35)}
+.cnt-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 5px;border-radius:999px;font-family:var(--mono);font-size:10px;font-weight:700;flex-shrink:0}
 
 .draft-bar,.multi-bar{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.96);border:1px solid var(--acc);border-radius:999px;padding:5px 10px;display:flex;align-items:center;gap:6px;box-shadow:0 10px 28px rgba(0,0,0,.55);z-index:16;font-size:11.5px;white-space:nowrap;max-width:calc(100% - 20px);overflow-x:auto}
 .draft-count{font-family:var(--mono);color:var(--acc);font-weight:700;padding:0 5px}
@@ -294,6 +298,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
       <button class="rail-btn" data-tool="perp" title="Perpendicular (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="19" x2="21" y2="19"/><line x1="12" y1="19" x2="12" y2="6"/><rect x="12" y="15" width="4" height="4"/><circle cx="12" cy="5" r="2"/></svg><span>Perp.</span></button>
       <button class="rail-btn" data-tool="polygon" title="Polygon Area/Perimeter (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 3 21 9 17 20 7 20 3 9"/></svg><span>Polygon</span></button>
       <button class="rail-btn" data-tool="path" title="Path (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 17 9 9 15 15 21 6"/></svg><span>Path</span></button>
+      <button class="rail-btn" data-tool="count" title="Count objects sequentially in groups (M)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><text x="12" y="16" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="currentColor" stroke="none">1</text></svg><span>Count</span></button>
       <div class="rail-sep"></div>
       <button class="rail-btn" data-tool="origin" title="Set Origin (0,0) (U)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg><span>Origin</span></button>
       <button class="rail-btn" data-tool="straighten" title="Align 2-Pt (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg><span>Align</span></button>
@@ -426,6 +431,18 @@ button:disabled{opacity:.35;cursor:not-allowed}
           <section id="angle-mode-sec" class="panel-sec hidden">
             <div class="sec-head" style="margin-bottom:4px;"><h2 class="sec-title"><span class="dot-ind" style="background:var(--acc);"></span><span>Angle method</span></h2></div>
             <div class="segmented" style="width:100%;"><button id="btn-ang-3pt" class="active" style="flex:1;">3-Point (Vertex)</button><button id="btn-ang-4pt" style="flex:1;">4-Pt (Edge–Edge)</button></div>
+          </section>
+
+          <section id="count-sec" class="panel-sec hidden">
+            <div class="sec-head" style="margin-bottom:6px;">
+              <h2 class="sec-title"><span class="dot-ind" style="background:var(--em);"></span><span>Counts</span> (<span id="count-total">0</span>)</h2>
+              <div style="display:flex;gap:4px;">
+                <button id="btn-count-new" class="btn btn-emerald btn-xs">+ New</button>
+                <button id="btn-count-all-vis" class="btn btn-xs" disabled>Hide all</button>
+                <button id="btn-count-clear" class="btn btn-danger-ghost btn-xs" disabled>Clear</button>
+              </div>
+            </div>
+            <div id="count-list" style="display:flex;flex-direction:column;gap:5px;"></div>
           </section>
 
           <section class="panel-sec" style="padding:7px 12px;background:var(--bg-deep);">
@@ -795,6 +812,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 
 // ---------- CONSTANTS & MATERIALS ----------
 const AUTO_COLORS = ['#38bdf8','#34d399','#f59e0b','#a78bfa','#fb923c','#2dd4bf','#facc15','#f87171'];
+const COUNT_COLORS = ['#ef4444','#10b981','#38bdf8','#f59e0b','#a78bfa','#f472b6','#14b8a6','#facc15'];
 const UNIT_TO_MM = { mm:1, cm:10, m:1000, in:25.4, ft:304.8 };
 const UNIT_TO_CM = { mm:0.1, cm:1, m:100, in:2.54, ft:30.48 };
 const MATERIALS = [
@@ -847,7 +865,9 @@ const state = {
   tmplLineDefLen: 50,
   notes: '',
   measurements: [], annotations: [], templates: [],
-  selection: [], // [{kind:'meas'|'annot'|'tmpl', id}]
+  countGroups: [], // { id, name, color, size, visible, locked, points:[{x,y}] }
+  activeCountGroupId: null,
+  selection: [], // [{kind:'meas'|'annot'|'tmpl'|'countPt', id, index?}]
   activePoints: [],
   mouseScreen: { x:0, y:0 }, mouseImg: { x:0, y:0 }, snapInfo: null, isMouseOver: false,
   isPanning: false, panStart: { x:0, y:0 },
@@ -873,6 +893,7 @@ const uid=(p='id')=>p+'_'+Date.now().toString(36)+'_'+Math.random().toString(36)
 const parseNum=s=>{ const v=parseFloat(String(s??'').trim().replace(',','.')); return Number.isFinite(v)?v:NaN; };
 const fmt=(v,d=state.decimals)=>Number.isFinite(v)?v.toFixed(d):'—';
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const contrastText=hex=>{ const h=String(hex||'').replace('#',''); if(h.length!==6) return '#ffffff'; const r=parseInt(h.slice(0,2),16), g=parseInt(h.slice(2,4),16), b=parseInt(h.slice(4,6),16); return (0.299*r+0.587*g+0.114*b)>148?'#0f172a':'#ffffff'; };
 const getUnit=()=>state.calibration.unit==='custom'?(state.calibration.customUnit||'u'):state.calibration.unit;
 const isCalibrated=()=>Boolean(state.calibration.pxPerUnit&&state.calibration.pxPerUnit>0&&state.calibration.unit!=='px');
 const activeUnit=()=>isCalibrated()?getUnit():'px';
@@ -887,9 +908,10 @@ function toast(msg,type='info'){
   el.className='toast '+type; el.textContent=msg; w.appendChild(el);
   setTimeout(()=>{el.style.opacity='0';el.style.transform='translateY(6px)';setTimeout(()=>el.remove(),260);},2600);
 }
-function getCollection(kind){ return kind==='meas'?state.measurements:kind==='annot'?state.annotations:state.templates; }
+function getCollection(kind){ return kind==='meas'?state.measurements:kind==='annot'?state.annotations:kind==='tmpl'?state.templates:state.countGroups; }
 function getObj(kind,id){ return getCollection(kind).find(o=>o.id===id)||null; }
 function isSelected(kind,id){ return state.selection.some(s=>s.kind===kind&&s.id===id); }
+function isCountPtSelected(cgId,idx){ return state.selection.some(s=>s.kind==='countPt'&&s.id===cgId&&s.index===idx); }
 function setSingleSelection(kind,id){ state.selection=kind&&id?[{kind,id}]:[]; updateMultiBar(); }
 function toggleSelection(kind,id){
   const i=state.selection.findIndex(s=>s.kind===kind&&s.id===id);
@@ -912,6 +934,31 @@ function markDirty(){ state.isDirty=true; scheduleAutoDraft(); }
     img.src=$('apple-touch-icon').href;
   }catch(_){}
 })();
+
+// ---------- COUNT GROUPS ----------
+function createCountGroup(recordHistory=true){
+  if(recordHistory) pushHistory();
+  const idx=state.countGroups.length;
+  const g={
+    id:uid('cnt'),
+    name:`Count ${idx+1}`,
+    color:COUNT_COLORS[idx%COUNT_COLORS.length],
+    size:1.0,
+    visible:true,
+    locked:false,
+    points:[]
+  };
+  state.countGroups.push(g);
+  state.activeCountGroupId=g.id;
+  renderCountList(); updateModeBar(); updateHint(); render();
+  return g;
+}
+function ensureActiveCountGroup(recordHistory=true){
+  const found=state.countGroups.find(c=>c.id===state.activeCountGroupId);
+  if(found) return found;
+  if(state.countGroups.length){ state.activeCountGroupId=state.countGroups[0].id; return state.countGroups[0]; }
+  return createCountGroup(recordHistory);
+}
 
 // ---------- INDEXEDDB AUTO-DRAFT ----------
 function openIDB(){
@@ -970,6 +1017,7 @@ function snapshot(){
     imageId:state.imageId, imgWidth:state.imgWidth, imgHeight:state.imgHeight, rotationDeg:state.rotationDeg,
     origin:state.origin, calibration:state.calibration, showRef:state.showRef,
     measurements:state.measurements, annotations:state.annotations, templates:state.templates,
+    countGroups:state.countGroups, activeCountGroupId:state.activeCountGroupId,
     notes:state.notes, colorIndex:state.colorIndex, grid:state.grid, filters:state.filters,
     decimals:state.decimals, lineScale:state.lineScale, labelOpacity:state.labelOpacity, showUA:state.showUA,
     showOrigin:state.showOrigin, originExport:state.originExport, showScaleBar:state.showScaleBar, scaleBarExport:state.scaleBarExport,
@@ -991,6 +1039,8 @@ function restoreSnapshot(snapStr){
     state.origin=d.origin||{x:0,y:0,set:false};
     state.calibration=d.calibration; state.showRef=d.showRef!==false;
     state.measurements=d.measurements||[]; state.annotations=d.annotations||[]; state.templates=d.templates||[];
+    state.countGroups=d.countGroups||[];
+    state.activeCountGroupId=d.activeCountGroupId||(state.countGroups[0]?.id||null);
     state.notes=d.notes||''; state.colorIndex=d.colorIndex||0;
     if(d.grid) state.grid=d.grid;
     if(d.filters) state.filters=d.filters;
@@ -1003,8 +1053,11 @@ function restoreSnapshot(snapStr){
     if(d.showScaleBar!==undefined) state.showScaleBar=d.showScaleBar;
     if(d.scaleBarExport!==undefined) state.scaleBarExport=d.scaleBarExport;
     if(d.csvFmt) state.csvFmt=d.csvFmt;
-    state.selection=state.selection.filter(s=>Boolean(getObj(s.kind,s.id)));
-    syncAllUI(); updateHistoryUI(); render(); scheduleAutoDraft();
+    state.selection=state.selection.filter(s=>{
+      if(s.kind==='countPt'){ const g=getObj('count',s.id); return Boolean(g&&s.index>=0&&s.index<g.points.length); }
+      return Boolean(getObj(s.kind,s.id));
+    });
+    syncAllUI(); updateModeBar(); updateHistoryUI(); render(); scheduleAutoDraft();
   };
   if(needImg){
     const url=imageBank.get(d.imageId);
@@ -1570,6 +1623,34 @@ function drawScene(c,baseScale,interactive){
   // Measurements
   for(const m of state.measurements) if(m.visible) drawMeas(c,m,ls,interactive,interactive&&isSelected('meas',m.id));
 
+  // Count groups (sequential 1, 2, 3... per group inside colored circles)
+  for(const cg of state.countGroups){
+    if(!cg.visible) continue;
+    const sz=cg.size||1;
+    cg.points.forEach((pt,idx)=>{
+      const num=String(idx+1);
+      const r=Math.max(8,(num.length>2?13.5:num.length>1?12:10.5)*ls*sz);
+      const fs=Math.max(8,(num.length>2?9.5:11.5)*ls*sz);
+      const sel=interactive&&isCountPtSelected(cg.id,idx);
+      c.save();
+      if(sel){
+        c.strokeStyle='#38bdf8'; c.lineWidth=2.4*baseScale;
+        c.beginPath(); c.arc(pt.x,pt.y,r+3.5*baseScale,0,Math.PI*2); c.stroke();
+      }
+      c.shadowColor='rgba(0,0,0,0.55)'; c.shadowBlur=3*baseScale;
+      c.fillStyle=cg.color||'#ef4444';
+      c.strokeStyle=sel?'#ffffff':'#0f172a';
+      c.lineWidth=Math.max(1.2,1.8*baseScale);
+      c.beginPath(); c.arc(pt.x,pt.y,r,0,Math.PI*2); c.fill(); c.stroke();
+      c.shadowBlur=0;
+      c.fillStyle=contrastText(cg.color||'#ef4444');
+      c.font=`700 ${fs}px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif`;
+      c.textAlign='center'; c.textBaseline='middle';
+      c.fillText(num,pt.x,pt.y+0.4*baseScale);
+      c.restore();
+    });
+  }
+
   // Origin (0,0)
   if(state.showOrigin&&state.origin.set&&(interactive||state.originExport)) drawOrigin(c,state.origin,baseScale,interactive);
 
@@ -1589,7 +1670,7 @@ function drawScene(c,baseScale,interactive){
       c.setLineDash([5/state.zoom,4/state.zoom]); c.fillRect(x1,y1,w,h); c.strokeRect(x1,y1,w,h); c.restore();
     }
     // Snap marker + tag
-    if(state.snapInfo&&state.isMouseOver&&!state.isPanning&&(state.tool!=='select'||state.drag)){
+    if(state.snapInfo&&state.tool!=='count'&&state.isMouseOver&&!state.isPanning&&(state.tool!=='select'||state.drag)){
       drawSnapMarker(c,state.snapInfo);
     }
   }
@@ -2136,6 +2217,18 @@ function updateMagnifier(){
 function hitRadius(){ return isTouchUI()?22:11; }
 function findHandleAt(sx,sy){
   const rad=hitRadius();
+  const bs=Math.max(state.imgWidth,state.imgHeight)/1000*state.lineScale;
+  // Count markers (topmost layer, draggable in Select mode)
+  for(let i=state.countGroups.length-1;i>=0;i--){
+    const cg=state.countGroups[i]; if(!cg.visible||cg.locked) continue;
+    const sz=cg.size||1;
+    for(let p=cg.points.length-1;p>=0;p--){
+      const num=String(p+1);
+      const rPx=Math.max(8,(num.length>2?13.5:num.length>1?12:10.5)*bs*sz);
+      const sp=imgToScreen(cg.points[p].x,cg.points[p].y);
+      if(Math.hypot(sp.x-sx,sp.y-sy)<=Math.max(rad,rPx*state.zoom)) return {kind:'countPt',id:cg.id,index:p};
+    }
+  }
   // Calibration
   if(state.showRef&&!state.calibration.locked&&state.calibration.p1&&state.calibration.p2){
     const pts=[state.calibration.p1,state.calibration.p2];
@@ -2145,7 +2238,7 @@ function findHandleAt(sx,sy){
   for(let i=state.templates.length-1;i>=0;i--){
     const t=state.templates[i]; if(!t.visible||t.locked) continue;
     if(isSelected('tmpl',t.id)){
-      const rh=getTmplRotHandle(t,Math.max(state.imgWidth,state.imgHeight)/1000*state.lineScale);
+      const rh=getTmplRotHandle(t,bs);
       if(rh){ const sp=imgToScreen(rh.x,rh.y); if(Math.hypot(sp.x-sx,sp.y-sy)<=rad) return {kind:'tmpl',id:t.id,rot:true}; }
     }
     if(t.type==='divide'){
@@ -2155,7 +2248,6 @@ function findHandleAt(sx,sy){
     }
   }
   // Drawn objects — ONLY hit handles/rotation knob when SELECTED!
-  const bs=Math.max(state.imgWidth,state.imgHeight)/1000*state.lineScale;
   for(let i=state.annotations.length-1;i>=0;i--){
     const a=state.annotations[i]; if(!a.visible||a.locked||!isSelected('annot',a.id)) continue;
     const rk=getAnnotRotHandle(a,bs);
@@ -2183,6 +2275,17 @@ function findHandleAt(sx,sy){
 
 function findBodyAt(sx,sy){
   const pt=screenToImg(sx,sy), tol=(isTouchUI()?16:9)/state.zoom;
+  const cbs=Math.max(state.imgWidth,state.imgHeight)/1000*state.lineScale;
+  // Count markers (even if locked, allow clicking to select group)
+  for(let i=state.countGroups.length-1;i>=0;i--){
+    const cg=state.countGroups[i]; if(!cg.visible) continue;
+    const sz=cg.size||1;
+    for(let p=cg.points.length-1;p>=0;p--){
+      const num=String(p+1);
+      const rPx=Math.max(8,(num.length>2?13.5:num.length>1?12:10.5)*cbs*sz);
+      if(dist(pt,cg.points[p])<=Math.max(rPx,tol)) return {kind:'countPt',id:cg.id,index:p};
+    }
+  }
   // Measurements
   for(let i=state.measurements.length-1;i>=0;i--){
     const m=state.measurements[i]; if(!m.visible) continue;
@@ -2231,6 +2334,7 @@ function findBodyAt(sx,sy){
 function getObjBounds(kind,obj){
   const pts=[];
   if(kind==='meas') pts.push(...obj.points);
+  else if(kind==='count') pts.push(...obj.points);
   else if(kind==='annot'){
     if(obj.points) pts.push(...obj.points);
     if(obj.p1) pts.push(obj.p1);
@@ -2245,9 +2349,11 @@ function getObjBounds(kind,obj){
   return {x1,y1,x2,y2};
 }
 
-function translateObj(kind,obj,dx,dy){
+function translateObj(kind,obj,dx,dy,ptIdx=null){
   if(obj.locked) return;
   if(kind==='meas'){ obj.points.forEach(p=>{p.x+=dx;p.y+=dy;}); }
+  else if(kind==='countPt'){ if(ptIdx!==null&&obj.points[ptIdx]){ obj.points[ptIdx].x+=dx; obj.points[ptIdx].y+=dy; } }
+  else if(kind==='count'){ obj.points.forEach(p=>{p.x+=dx;p.y+=dy;}); }
   else if(kind==='annot'){
     if(obj.p1){ obj.p1.x+=dx; obj.p1.y+=dy; }
     if(obj.p2){ obj.p2.x+=dx; obj.p2.y+=dy; }
@@ -2280,6 +2386,7 @@ function bakeImageTransform(drawFn,newW,newH,pointMapFn){
       state.templates.forEach(t=>{
         if(t.type==='divide'){ t.p1=map(t.p1); t.p2=map(t.p2); } else { const q=map({x:t.x,y:t.y}); t.x=q.x; t.y=q.y; }
       });
+      state.countGroups.forEach(cg=>{ cg.points=cg.points.map(map); });
     }
     recalcScale(); fitToCanvas(); syncAllUI(); render();
   };
@@ -2316,6 +2423,7 @@ function applyRotationFromBase(targetDeg,isFinal){
   state.measurements=base.measurements.map(m=>({...m,points:m.points.map(map)}));
   state.annotations=base.annotations.map(a=>({...a,p1:a.p1?map(a.p1):undefined,p2:a.p2?map(a.p2):undefined,points:a.points?a.points.map(map):undefined,rotDeg:(a.rotDeg||0)+(targetDeg-bd.deg)}));
   state.templates=base.templates.map(t=>t.type==='divide'?{...t,p1:map(t.p1),p2:map(t.p2)}:{...t,...map({x:t.x,y:t.y}),rotDeg:(t.rotDeg||0)+(targetDeg-bd.deg)});
+  state.countGroups=(base.countGroups||[]).map(cg=>({...cg,points:cg.points.map(map)}));
   // Keep image center fixed visually on screen (zero pan drift!)
   state.panX=bd.centerScreen.x-(nW/2)*state.zoom;
   state.panY=bd.centerScreen.y-(nH/2)*state.zoom;
@@ -2377,9 +2485,9 @@ function updateCanvasSizeFields(){
 
 function setTool(t){
   state.tool=t; state.activePoints=[]; state.touch.aiming=false;
-  document.querySelectorAll('.rail-btn').forEach(b=>b.classList.remove('active','active-cal','active-rot','active-annot'));
+  document.querySelectorAll('.rail-btn').forEach(b=>b.classList.remove('active','active-cal','active-rot','active-annot','active-count'));
   const rb=document.querySelector(`.rail-btn[data-tool="${t}"]`);
-  if(rb){ rb.classList.add(t==='calibrate'?'active-cal':(t==='straighten'||t==='perspective'||t==='crop')?'active-rot':t.startsWith('annot_')?'active-annot':'active'); }
+  if(rb){ rb.classList.add(t==='calibrate'?'active-cal':t==='count'?'active-count':(t==='straighten'||t==='perspective'||t==='crop')?'active-rot':t.startsWith('annot_')?'active-annot':'active'); }
   document.querySelectorAll('#annot-tool-grid .tchip').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));
   document.querySelectorAll('#tmpl-tool-grid .tchip').forEach(b=>b.classList.toggle('active-g',b.dataset.tool===t));
   $('tmpl-line-def-row').classList.toggle('hidden',t!=='tmpl_line');
@@ -2387,10 +2495,12 @@ function setTool(t){
   $('dia-mode-sec').classList.toggle('hidden',t!=='diameter');
   $('arc-mode-sec').classList.toggle('hidden',t!=='arc');
   $('angle-mode-sec').classList.toggle('hidden',t!=='angle');
+  if(t==='count'){ ensureActiveCountGroup(false); renderCountList(); }
+  else renderCountList();
   if(t.startsWith('annot_')) switchTab('annot');
   else if(t.startsWith('tmpl_')) switchTab('tmpl');
   else if(t==='straighten'||t==='perspective'||t==='crop') switchTab('img');
-  else if(['calibrate','distance','diameter','arc','angle','perp','polygon','path'].includes(t)) switchTab('meas');
+  else if(['calibrate','distance','diameter','arc','angle','perp','polygon','path','count'].includes(t)) switchTab('meas');
   updateModeBar(); updateHint(); updateCursor(); render();
 }
 function switchTab(name){
@@ -2400,6 +2510,20 @@ function switchTab(name){
 function updateModeBar(){
   const bar=$('canvas-mode-bar');
   if(!state.image){ bar.classList.add('hidden'); return; }
+  if(state.tool==='count'){
+    bar.innerHTML=''; bar.classList.remove('hidden');
+    state.countGroups.forEach(cg=>{
+      const b=document.createElement('button');
+      b.classList.toggle('active-em',cg.id===state.activeCountGroupId);
+      b.innerHTML=`<span class="cnt-swatch" style="background:${esc(cg.color)}"></span><span>${esc(cg.name)} (${cg.points.length})</span>`;
+      b.addEventListener('click',()=>{ state.activeCountGroupId=cg.id; renderCountList(); updateModeBar(); updateHint(); render(); });
+      bar.appendChild(b);
+    });
+    const addB=document.createElement('button'); addB.textContent='+ New';
+    addB.addEventListener('click',()=>{ createCountGroup(); });
+    bar.appendChild(addB);
+    return;
+  }
   let items=null, cur=null, onPick=null;
   if(state.tool==='distance'){ items=[['2pt','2-Pt'],['fit','Fit Line']]; cur=state.distMode; onPick=v=>{state.distMode=v;syncSubModeBtns();}; }
   else if(state.tool==='diameter'){ items=[['2pt','2-Pt (Ø)'],['3pt','3-Pt'],['fit','Fit PCD']]; cur=state.diaMode; onPick=v=>{state.diaMode=v;syncSubModeBtns();}; }
@@ -2429,7 +2553,8 @@ function updateHint(){
   if(!state.image){ hp.classList.add('hidden'); db.classList.add('hidden'); return; }
   hp.classList.remove('hidden');
   const n=state.activePoints.length, t=state.tool;
-  hd.className='hint-dot'+(t==='calibrate'?' amber':(t==='straighten'||t==='perspective'||t==='crop')?' violet':t.startsWith('annot_')?' red':t.startsWith('tmpl_')?' emerald':'');
+  hd.className='hint-dot'+(t==='calibrate'?' amber':(t==='straighten'||t==='perspective'||t==='crop')?' violet':t.startsWith('annot_')?' red':(t.startsWith('tmpl_')||t==='count')?' emerald':'');
+  const actCg=t==='count'?state.countGroups.find(c=>c.id===state.activeCountGroupId):null;
   let txt='';
   const msgs={
     calibrate:n===0?'Calibrate: place 1st reference point':'Calibrate: place 2nd reference point',
@@ -2440,6 +2565,7 @@ function updateHint(){
     perp:['Perp: ref line point 1','Perp: ref line point 2','Perp: target point'][n]||'',
     polygon:`Polygon: click corners (${n} set) · Finish / Enter`,
     path:`Path: click waypoints (${n} set) · Finish / Enter`,
+    count:actCg?`Count "${actCg.name}": click to place #${actCg.points.length+1}`:'Count: click to start counting',
     origin:'Origin: click where (0,0) should be',
     straighten:n===0?'Align: 1st point on horizontal edge':'Align: 2nd point on edge',
     perspective:`Rectify: corner ${n+1} of 4 (clockwise)`,
@@ -2538,7 +2664,7 @@ function syncAllUI(){
   $('rot-input').value=state.rotationDeg.toFixed(1);
   document.querySelectorAll('#csv-fmt-seg button').forEach(b=>b.classList.toggle('active',b.dataset.fmt===state.csvFmt));
   document.querySelectorAll('#mag-zoom-seg button').forEach(b=>b.classList.toggle('active',Number(b.dataset.mag)===state.magZoom));
-  syncSubModeBtns(); recalcScale(); renderLists(); updateMultiBar(); updateHint(); updateHistoryUI();
+  syncSubModeBtns(); recalcScale(); renderLists(); updateModeBar(); updateMultiBar(); updateHint(); updateHistoryUI();
 }
 
 function renderListsThrottled(force=false){
@@ -2547,7 +2673,7 @@ function renderListsThrottled(force=false){
   state.listThrottle=now;
   renderLists();
 }
-function renderLists(){ renderMeasList(); renderAnnotList(); renderTmplList(); $('tab-cnt-meas').textContent=state.measurements.length; $('tab-cnt-annot').textContent=state.annotations.length; $('tab-cnt-tmpl').textContent=state.templates.length; }
+function renderLists(){ renderMeasList(); renderCountList(); renderAnnotList(); renderTmplList(); $('tab-cnt-meas').textContent=state.measurements.length; $('tab-cnt-annot').textContent=state.annotations.length; $('tab-cnt-tmpl').textContent=state.templates.length; }
 
 function moveInList(kind,id,dir){
   const arr=getCollection(kind), i=arr.findIndex(o=>o.id===id);
@@ -2556,9 +2682,11 @@ function moveInList(kind,id,dir){
 }
 function duplicateSelected(){
   if(!state.selection.length) return;
+  const dupItems=state.selection.filter(s=>s.kind!=='countPt');
+  if(!dupItems.length) return;
   pushHistory();
   const nextSel=[];
-  for(const s of state.selection){
+  for(const s of dupItems){
     const o=getObj(s.kind,s.id); if(!o) continue;
     const c=deepCopy(o); c.id=uid(s.kind[0]); c.locked=false;
     if(c.name) c.name+=' copy';
@@ -2569,12 +2697,72 @@ function duplicateSelected(){
   state.selection=nextSel; renderLists(); updateMultiBar(); render(); toast(`Duplicated ${nextSel.length} item(s)`,'success');
 }
 function deleteSelected(){
-  const rm=state.selection.filter(s=>{ const o=getObj(s.kind,s.id); return o&&!o.locked; });
+  const rm=state.selection.filter(s=>{
+    if(s.kind==='countPt'){ const g=getObj('count',s.id); return g&&!g.locked; }
+    const o=getObj(s.kind,s.id); return o&&!o.locked;
+  });
   if(!rm.length){ toast('Selection is locked','warn'); return; }
   pushHistory();
-  rm.forEach(s=>{ const arr=getCollection(s.kind); const i=arr.findIndex(o=>o.id===s.id); if(i>=0) arr.splice(i,1); });
-  state.selection=state.selection.filter(s=>!rm.some(r=>r.kind===s.kind&&r.id===s.id));
-  renderLists(); updateMultiBar(); render();
+  const ptRm=rm.filter(s=>s.kind==='countPt').sort((a,b)=>b.index-a.index);
+  ptRm.forEach(s=>{ const g=getObj('count',s.id); if(g&&g.points[s.index]!==undefined) g.points.splice(s.index,1); });
+  rm.filter(s=>s.kind!=='countPt').forEach(s=>{ const arr=getCollection(s.kind); const i=arr.findIndex(o=>o.id===s.id); if(i>=0) arr.splice(i,1); });
+  state.selection=state.selection.filter(s=>!rm.some(r=>r.kind===s.kind&&r.id===s.id&&(r.kind!=='countPt'||r.index===s.index)));
+  renderLists(); updateModeBar(); updateMultiBar(); updateHint(); render();
+}
+
+function renderCountList(){
+  const total=state.countGroups.reduce((s,g)=>s+g.points.length,0);
+  $('count-total').textContent=total;
+  $('btn-count-all-vis').disabled=!state.countGroups.length;
+  $('btn-count-clear').disabled=!state.countGroups.length;
+  $('btn-count-all-vis').textContent=state.countGroups.some(g=>g.visible)?'Hide all':'Show all';
+  const showSec=state.tool==='count'||state.countGroups.length>0;
+  $('count-sec').classList.toggle('hidden',!showSec);
+  const list=$('count-list'); list.innerHTML='';
+  if(!state.countGroups.length){
+    list.innerHTML='<div style="font-size:11px;color:var(--dim);padding:2px 0;">No count groups yet. Click "+ New" to start.</div>';
+    return;
+  }
+  state.countGroups.forEach(cg=>{
+    const isAct=cg.id===state.activeCountGroupId;
+    const card=document.createElement('div');
+    card.className='item-card'+(isAct?' selected':'')+(cg.visible?'':' is-hidden')+(cg.locked?' is-locked':'');
+    card.style.padding='5px 7px';
+    card.addEventListener('click',e=>{
+      if(e.target.closest('button')||e.target.closest('input')||e.target.closest('select')) return;
+      state.activeCountGroupId=cg.id; renderCountList(); updateModeBar(); updateHint(); render();
+    });
+    const top=document.createElement('div'); top.className='item-top'; top.style.marginBottom='2px';
+    const col=document.createElement('input'); col.type='color'; col.value=cg.color||'#ef4444'; col.className='item-color'; col.title='Group color';
+    col.onchange=()=>{ pushHistory(); cg.color=col.value; renderCountList(); updateModeBar(); render(); };
+    const badge=document.createElement('span'); badge.className='cnt-badge';
+    badge.textContent=cg.points.length;
+    badge.style.background=cg.color||'#ef4444';
+    badge.style.color=contrastText(cg.color||'#ef4444');
+    const nm=document.createElement('input'); nm.type='text'; nm.value=cg.name||'Count'; nm.className='item-name'; nm.placeholder='Group name…';
+    nm.onchange=()=>{ pushHistory(); cg.name=nm.value.trim()||'Count'; updateModeBar(); updateHint(); };
+    const bUndo=mkIcon('↶','Remove last count point',()=>{ if(cg.locked||!cg.points.length) return; pushHistory(); cg.points.pop(); renderCountList(); updateModeBar(); updateHint(); render(); },!!cg.locked||!cg.points.length);
+    const bLock=mkIcon(cg.locked?'🔒':'🔓','Lock',()=>{ pushHistory(); cg.locked=!cg.locked; renderCountList(); render(); });
+    if(cg.locked) bLock.classList.add('locked-on');
+    const bVis=mkIcon(cg.visible?'👁':'🚫','Toggle visibility',()=>{ pushHistory(); cg.visible=!cg.visible; renderCountList(); render(); });
+    const bDel=mkIcon('✕','Delete group',()=>{ if(cg.locked) return; pushHistory(); state.countGroups=state.countGroups.filter(x=>x.id!==cg.id); state.selection=state.selection.filter(s=>!(s.kind==='countPt'&&s.id===cg.id)); if(state.activeCountGroupId===cg.id) state.activeCountGroupId=state.countGroups[0]?.id||null; renderCountList(); updateModeBar(); updateHint(); render(); },!!cg.locked);
+    bDel.classList.add('del');
+    top.append(col,badge,nm,bUndo,bLock,bVis,bDel);
+    card.appendChild(top);
+
+    const row=document.createElement('div'); row.className='annot-style-row'; row.style.marginTop='3px';
+    row.appendChild(mkChip(isAct?'Active':'Set active',isAct,()=>{ state.activeCountGroupId=cg.id; setTool('count'); },'active-em'));
+    const sz=document.createElement('select'); sz.className='field field-sm'; sz.style.width='56px'; sz.title='Circle size';
+    [0.6,0.8,1,1.3,1.6,2.2,3].forEach(v=>{ const o=document.createElement('option'); o.value=v; o.textContent=v.toFixed(1)+'×'; sz.appendChild(o); });
+    sz.value=cg.size||1;
+    sz.onchange=()=>{ pushHistory(); cg.size=parseFloat(sz.value); render(); };
+    row.appendChild(sz);
+    if(cg.points.length>0&&!cg.locked){
+      row.appendChild(mkChip('Reset',false,()=>{ pushHistory(); cg.points=[]; state.selection=state.selection.filter(s=>!(s.kind==='countPt'&&s.id===cg.id)); renderCountList(); updateModeBar(); updateHint(); render(); }));
+    }
+    card.appendChild(row);
+    list.appendChild(card);
+  });
 }
 
 function renderMeasList(){
@@ -2864,7 +3052,7 @@ function initLoadedImage(img,dataUrl,name,keepProject=false){
   state.activePoints=[]; state.selection=[]; state.drag=null; state.rotationDeg=0;
   state.filters={bright:100,contrast:100,invert:false};
   if(!keepProject){
-    state.measurements=[]; state.annotations=[]; state.templates=[]; state.notes='';
+    state.measurements=[]; state.annotations=[]; state.templates=[]; state.countGroups=[]; state.activeCountGroupId=null; state.notes='';
     state.calibration={p1:null,p2:null,refLength:100,unit:'mm',customUnit:'units',pxPerUnit:null,locked:false};
     state.origin={x:0,y:0,set:false}; state.undoStack=[]; state.redoStack=[]; state.colorIndex=0;
     state.isDirty=false;
@@ -2969,10 +3157,18 @@ function finishDraft(){
 
 function placePoint(rawPt){
   if(!state.image) return;
+  const t=state.tool;
+  if(t==='count'){
+    const cg=ensureActiveCountGroup(true);
+    if(cg.locked){ toast('Count group is locked','warn'); return; }
+    pushHistory();
+    cg.points.push({x:rawPt.x,y:rawPt.y});
+    renderCountList(); updateModeBar(); updateHint(); render(); return;
+  }
+
   const last=state.activePoints[state.activePoints.length-1];
   const allowAng=state.tool==='calibrate'||(state.tool==='distance'&&state.distMode==='2pt')||(state.tool==='diameter'&&state.diaMode==='2pt')||state.tool==='annot_line'||state.tool==='annot_arrow'||state.tool==='straighten'||state.tool==='tmpl_divide';
   const pt=applySnap(rawPt,null,allowAng,last);
-  const t=state.tool;
 
   if(t==='origin'){
     pushHistory(); state.origin={x:pt.x,y:pt.y,set:true}; state.showOrigin=true;
@@ -3202,8 +3398,9 @@ function printReport(){
     const r=computeMeasMetrics(m);
     return `<tr><td>${i+1}</td><td>${esc(m.type)}</td><td>${esc(m.name||'')}</td><td><b>${esc(r.lbl)}</b></td><td>${esc(r.extra)}</td></tr>`;
   }).join('');
+  const cRows=state.countGroups.filter(g=>g.visible).map(g=>`<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${esc(g.color)};border:1px solid #0f172a;"></span></td><td>Count</td><td>${esc(g.name)}</td><td><b>${g.points.length}</b></td><td>Color: ${esc(g.color)}</td></tr>`).join('');
   const w=window.open('','_blank'); if(!w){ toast('Allow pop-ups to print','warn'); return; }
-  w.document.write(`<!doctype html><html><head><title>GeoMeasure Report</title><style>body{font-family:sans-serif;padding:24px;color:#0f172a}img{max-width:100%;border:1px solid #cbd5e1;border-radius:6px}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:12px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}th{background:#f1f5f9}.notes{margin-top:14px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;white-space:pre-wrap;font-size:12px}</style></head><body><h2>GeoMeasure CAD – Inspection Report</h2><p style="font-size:12px;color:#475569">${new Date().toLocaleString()} · Scale: ${isCalibrated()?state.calibration.pxPerUnit.toFixed(2)+' px/'+esc(getUnit()):'px (uncalibrated)'}</p><img src="${imgUrl}"><table><thead><tr><th>#</th><th>Type</th><th>Name</th><th>Value</th><th>Details</th></tr></thead><tbody>${rows||'<tr><td colspan="5">No measurements</td></tr>'}</tbody></table>${state.notes?`<div class="notes"><b>Notes:</b><br>${esc(state.notes)}</div>`:''}<script>window.onload=()=>window.print();<\/script></body></html>`);
+  w.document.write(`<!doctype html><html><head><title>GeoMeasure Report</title><style>body{font-family:sans-serif;padding:24px;color:#0f172a}img{max-width:100%;border:1px solid #cbd5e1;border-radius:6px}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:12px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}th{background:#f1f5f9}.notes{margin-top:14px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;white-space:pre-wrap;font-size:12px}</style></head><body><h2>GeoMeasure CAD – Inspection Report</h2><p style="font-size:12px;color:#475569">${new Date().toLocaleString()} · Scale: ${isCalibrated()?state.calibration.pxPerUnit.toFixed(2)+' px/'+esc(getUnit()):'px (uncalibrated)'}</p><img src="${imgUrl}"><table><thead><tr><th>#</th><th>Type</th><th>Name</th><th>Value</th><th>Details</th></tr></thead><tbody>${rows||''}${cRows||''}${(!rows&&!cRows)?'<tr><td colspan="5">No measurements</td></tr>':''}</tbody></table>${state.notes?`<div class="notes"><b>Notes:</b><br>${esc(state.notes)}</div>`:''}<script>window.onload=()=>window.print();<\/script></body></html>`);
   w.document.close();
 }
 
@@ -3217,16 +3414,20 @@ function buildCSV(){
     const coords=m.points.map(p=>`(${Math.round(p.x)},${Math.round(p.y)})`).join(' ');
     lines.push([i+1,q(m.type),q(m.name),nf(r.primary),q(r.unit),q(r.extra),q(coords)].join(sep));
   });
+  state.countGroups.forEach((cg,i)=>{
+    const coords=cg.points.map((p,idx)=>`#${idx+1}(${Math.round(p.x)},${Math.round(p.y)})`).join(' ');
+    lines.push([`C${i+1}`,q('count'),q(cg.name),cg.points.length,q('pcs'),q(`Color: ${cg.color}`),q(coords)].join(sep));
+  });
   return lines.join('\r\n');
 }
 function exportCSV(){
-  if(!state.measurements.length){ toast('No measurements to export','warn'); return; }
+  if(!state.measurements.length&&!state.countGroups.length){ toast('No measurements to export','warn'); return; }
   const b=new Blob(['\uFEFF'+buildCSV()],{type:'text/csv;charset=utf-8;'});
   const u=URL.createObjectURL(b); dlDataUrl(u,`GeoMeasure_${stamp()}.csv`);
   setTimeout(()=>URL.revokeObjectURL(u),1000); toast('CSV saved','success');
 }
 function copyCSV(){
-  if(!state.measurements.length){ toast('No measurements','warn'); return; }
+  if(!state.measurements.length&&!state.countGroups.length){ toast('No measurements','warn'); return; }
   const t=buildCSV();
   if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>toast('CSV copied','success')).catch(()=>toast('Copy failed','error'));
 }
@@ -3238,6 +3439,7 @@ function buildProjectJSON(includeImg=true){
     imgWidth:state.imgWidth, imgHeight:state.imgHeight, rotationDeg:state.rotationDeg,
     origin:state.origin, calibration:state.calibration, showRef:state.showRef,
     measurements:state.measurements, annotations:state.annotations, templates:state.templates,
+    countGroups:state.countGroups, activeCountGroupId:state.activeCountGroupId,
     notes:state.notes, colorIndex:state.colorIndex, grid:state.grid, filters:state.filters,
     decimals:state.decimals, lineScale:state.lineScale, labelOpacity:state.labelOpacity, showUA:state.showUA,
     showOrigin:state.showOrigin, originExport:state.originExport, showScaleBar:state.showScaleBar, scaleBarExport:state.scaleBarExport,
@@ -3264,6 +3466,8 @@ function loadProjectData(d){
     state.measurements=d.measurements||[];
     state.annotations=d.annotations||[];
     state.templates=d.templates||[];
+    state.countGroups=d.countGroups||[];
+    state.activeCountGroupId=d.activeCountGroupId||(state.countGroups[0]?.id||null);
     state.notes=d.notes||'';
     state.colorIndex=d.colorIndex||0;
     if(d.grid) Object.assign(state.grid,d.grid);
@@ -3311,11 +3515,20 @@ function handleDown(sx,sy,ev,isTouch){
     const h=findHandleAt(sx,sy);
     if(h){
       state.drag={mode:'handle',handle:h,snap:snapshot(),last:raw};
-      if(h.kind!=='cal'&&!isSelected(h.kind,h.id)) setSingleSelection(h.kind,h.id);
+      if(h.kind==='countPt'){
+        state.activeCountGroupId=h.id;
+        state.selection=[{kind:'countPt',id:h.id,index:h.index}];
+        updateMultiBar();
+      } else if(h.kind!=='cal'&&!isSelected(h.kind,h.id)) setSingleSelection(h.kind,h.id);
       renderLists(); render(); return;
     }
     const body=findBodyAt(sx,sy);
     if(body){
+      if(body.kind==='countPt'){
+        state.activeCountGroupId=body.id;
+        state.selection=[{kind:'countPt',id:body.id,index:body.index}];
+        updateMultiBar(); renderLists(); render(); return;
+      }
       if(ev&&(ev.shiftKey||ev.ctrlKey||ev.metaKey)) toggleSelection(body.kind,body.id);
       else if(!isSelected(body.kind,body.id)) setSingleSelection(body.kind,body.id);
       const targets=state.selection.filter(s=>{ const o=getObj(s.kind,s.id); return o&&!o.locked; });
@@ -3330,7 +3543,8 @@ function handleDown(sx,sy,ev,isTouch){
   // Placement tool: on touch, AIM FIRST with magnifier and place on release!
   if(isTouch){
     state.touch.aiming=true; state.isMouseOver=true;
-    applySnap(raw,null,true,state.activePoints[state.activePoints.length-1]||null);
+    if(state.tool!=='count') applySnap(raw,null,true,state.activePoints[state.activePoints.length-1]||null);
+    else state.snapInfo=null;
     updateStatusBar(); render(); return;
   }
   placePoint(raw);
@@ -3348,10 +3562,12 @@ function handleMove(sx,sy){
     const d=state.drag;
     if(d.mode==='handle'){
       const h=d.handle;
-      const bypassSnap=h.lblDrag||(h.kind==='annot'&&getObj('annot',h.id)?.type==='text');
+      const bypassSnap=h.lblDrag||h.kind==='countPt'||(h.kind==='annot'&&getObj('annot',h.id)?.type==='text');
       const pt=bypassSnap?raw:applySnap(raw,h);
       if(h.kind==='cal'){
         if(h.index===0) state.calibration.p1=pt; else state.calibration.p2=pt; recalcScale();
+      } else if(h.kind==='countPt'){
+        const cg=getObj('count',h.id); if(cg&&!cg.locked&&cg.points[h.index]) cg.points[h.index]=pt;
       } else {
         const obj=getObj(h.kind,h.id);
         if(obj){
@@ -3388,7 +3604,7 @@ function handleMove(sx,sy){
     if(d.mode==='move'){
       const dx=raw.x-d.last.x, dy=raw.y-d.last.y;
       if(Math.hypot(dx,dy)>0.1){
-        d.targets.forEach(s=>{ const o=getObj(s.kind,s.id); if(o) translateObj(s.kind,o,dx,dy); });
+        d.targets.forEach(s=>{ const o=getObj(s.kind,s.id); if(o) translateObj(s.kind,o,dx,dy,s.index??null); });
         d.last=raw; d.moved=true;
       }
       updateStatusBar(); render(); return;
@@ -3399,7 +3615,8 @@ function handleMove(sx,sy){
   if(state.tool==='select'&&!isTouchUI()){
     state.hoveredHit=findHandleAt(sx,sy)||findBodyAt(sx,sy); updateCursor();
   }
-  applySnap(raw,null,true,state.activePoints[state.activePoints.length-1]||null);
+  if(state.tool==='count') state.snapInfo=null;
+  else applySnap(raw,null,true,state.activePoints[state.activePoints.length-1]||null);
   updateStatusBar(); render();
 }
 
@@ -3458,6 +3675,7 @@ function bindEvents(){
   $('btn-new-img').onclick=()=>{
     askConfirm('Remove image?','Current image and unsaved work will be cleared.',()=>{
       state.image=null; state.imageId=null; state.baseDataUrl=null; state.measurements=[]; state.annotations=[]; state.templates=[];
+      state.countGroups=[]; state.activeCountGroupId=null;
       state.calibration={p1:null,p2:null,refLength:100,unit:'mm',customUnit:'units',pxPerUnit:null,locked:false};
       state.filters={bright:100,contrast:100,invert:false}; state.origin={x:0,y:0,set:false};
       state.activePoints=[]; state.selection=[]; state.undoStack=[]; state.redoStack=[]; state.isDirty=false;
@@ -3508,6 +3726,17 @@ function bindEvents(){
   $('btn-arc-fit').onclick=()=>{ state.arcMode='fit'; state.activePoints=[]; syncSubModeBtns(); updateModeBar(); updateHint(); render(); };
   $('btn-ang-3pt').onclick=()=>{ state.angleMode='3pt'; state.activePoints=[]; syncSubModeBtns(); updateModeBar(); updateHint(); render(); };
   $('btn-ang-4pt').onclick=()=>{ state.angleMode='4pt'; state.activePoints=[]; syncSubModeBtns(); updateModeBar(); updateHint(); render(); };
+
+  // Count group controls
+  $('btn-count-new').onclick=()=>{ createCountGroup(true); setTool('count'); };
+  $('btn-count-all-vis').onclick=()=>{ pushHistory(); const hide=state.countGroups.some(g=>g.visible); state.countGroups.forEach(g=>g.visible=!hide); renderCountList(); render(); };
+  $('btn-count-clear').onclick=()=>askConfirm('Clear count groups?','All unlocked count groups will be removed.',()=>{
+    pushHistory();
+    state.countGroups=state.countGroups.filter(g=>g.locked);
+    state.selection=state.selection.filter(s=>s.kind!=='countPt');
+    if(!state.countGroups.some(g=>g.id===state.activeCountGroupId)) state.activeCountGroupId=state.countGroups[0]?.id||null;
+    renderCountList(); updateModeBar(); updateHint(); render();
+  });
 
   // Draft bar & Multi bar
   $('btn-draft-undo').onclick=()=>{ state.activePoints.pop(); updateHint(); render(); };
@@ -3623,7 +3852,7 @@ function bindEvents(){
   $('btn-canvas-fit-content').onclick=()=>{
     if(!state.image) return;
     let x1=0,y1=0,x2=state.imgWidth,y2=state.imgHeight;
-    for(const kind of ['meas','annot','tmpl']) for(const o of getCollection(kind)){ const b=getObjBounds(kind,o); if(b){ x1=Math.min(x1,b.x1-40);y1=Math.min(y1,b.y1-40);x2=Math.max(x2,b.x2+40);y2=Math.max(y2,b.y2+40); } }
+    for(const kind of ['meas','annot','tmpl','count']) for(const o of getCollection(kind)){ const b=getObjBounds(kind,o); if(b){ x1=Math.min(x1,b.x1-40);y1=Math.min(y1,b.y1-40);x2=Math.max(x2,b.x2+40);y2=Math.max(y2,b.y2+40); } }
     x1=Math.floor(x1); y1=Math.floor(y1); const nW=Math.ceil(x2-x1), nH=Math.ceil(y2-y1);
     bakeImageTransform(c=>{ c.fillStyle=$('csize-bg').value; c.fillRect(0,0,nW,nH); c.drawImage(state.image,-x1,-y1); },nW,nH,p=>({x:p.x-x1,y:p.y-y1}));
   };
@@ -3785,7 +4014,7 @@ function bindEvents(){
       e.preventDefault(); const step=e.shiftKey?10:1;
       const dx=e.key==='ArrowLeft'?-step:e.key==='ArrowRight'?step:0;
       const dy=e.key==='ArrowUp'?-step:e.key==='ArrowDown'?step:0;
-      pushHistory(); state.selection.forEach(s=>{ const o=getObj(s.kind,s.id); if(o) translateObj(s.kind,o,dx,dy); }); render(); return;
+      pushHistory(); state.selection.forEach(s=>{ const o=getObj(s.kind,s.id); if(o) translateObj(s.kind,o,dx,dy,s.index??null); }); render(); return;
     }
     if(k==='k') setTool('calibrate');
     else if(k==='d') setTool('distance');
@@ -3796,6 +4025,7 @@ function bindEvents(){
     else if(k==='n') setTool('perp');
     else if(k==='p') setTool('polygon');
     else if(k==='l') setTool('path');
+    else if(k==='m') setTool('count');
     else if(k==='u') setTool('origin');
     else if(k==='r') setTool('straighten');
     else if(k==='e') setTool('perspective');
