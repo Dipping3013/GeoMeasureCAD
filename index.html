@@ -2129,7 +2129,11 @@ function drawHandle(c,pt,color,s,sel,yellow=false){
   const r=(sel?5.6:4.2)*s;
   c.save(); c.fillStyle=yellow?'#facc15':(sel?color:'#0f172a');
   c.strokeStyle=sel||yellow?'#0f172a':color; c.lineWidth=1.8*s;
-  if(sel&&!yellow){ c.strokeStyle='#ffffff'; }
+  if(sel&&!yellow){
+    c.beginPath(); c.arc(pt.x,pt.y,r+1.1*s,0,Math.PI*2);
+    c.strokeStyle='rgba(15,23,42,0.75)'; c.lineWidth=2.6*s; c.stroke();
+    c.strokeStyle='#ffffff'; c.lineWidth=1.8*s;
+  }
   c.beginPath(); c.arc(pt.x,pt.y,r,0,Math.PI*2); c.fill(); c.stroke(); c.restore();
 }
 function drawLabelPill(c,x,y,text,color,s,sel,interactive,outBounds){
@@ -2425,7 +2429,8 @@ function drawAnnot(c,a,baseScale,interactive,sel){
     if(a.type==='rect') c.rect(-rw/2,-rh/2,rw,rh); else c.ellipse(0,0,Math.max(1,rw/2),Math.max(1,rh/2),0,0,Math.PI*2);
     if(a.fill){ c.fillStyle=col; c.globalAlpha=a.fillOp??0.2; c.fill(); c.globalAlpha=1; }
     if(a.hatch) drawHatch(c,col,12*baseScale,-rw/2,-rh/2,rw/2,rh/2);
-    c.strokeStyle=sel?'#fff':col; c.lineWidth=w; setDash(c,style,w); c.stroke();
+    if(sel){ c.strokeStyle='rgba(15,23,42,0.6)'; c.lineWidth=w+3.2*ls; c.setLineDash([]); c.stroke(); }
+    c.strokeStyle=col; c.lineWidth=w; setDash(c,style,w); c.stroke();
     c.restore();
     if(sel){
       const cs=[a.p1,{x:a.p2.x,y:a.p1.y},a.p2,{x:a.p1.x,y:a.p2.y}].map(p=>rotPt(p,cx,cy,rad));
@@ -2438,7 +2443,8 @@ function drawAnnot(c,a,baseScale,interactive,sel){
     c.save(); c.beginPath(); c.arc(a.p1.x,a.p1.y,r,0,Math.PI*2);
     if(a.fill){ c.fillStyle=col; c.globalAlpha=a.fillOp??0.2; c.fill(); c.globalAlpha=1; }
     if(a.hatch) drawHatch(c,col,12*baseScale,a.p1.x-r,a.p1.y-r,a.p1.x+r,a.p1.y+r);
-    c.strokeStyle=sel?'#fff':col; c.lineWidth=w; setDash(c,style,w); c.stroke(); c.restore();
+    if(sel){ c.strokeStyle='rgba(15,23,42,0.6)'; c.lineWidth=w+3.2*ls; c.setLineDash([]); c.stroke(); }
+    c.strokeStyle=col; c.lineWidth=w; setDash(c,style,w); c.stroke(); c.restore();
     if(sel){ drawHandle(c,a.p1,col,ls,true); drawHandle(c,a.p2,col,ls,true); }
   } else if(a.type==='poly'&&a.points.length>=2){
     let x1=Infinity,y1=Infinity,x2=-Infinity,y2=-Infinity;
@@ -2448,7 +2454,8 @@ function drawAnnot(c,a,baseScale,interactive,sel){
     c.closePath();
     if(a.fill){ c.fillStyle=col; c.globalAlpha=a.fillOp??0.2; c.fill(); c.globalAlpha=1; }
     if(a.hatch) drawHatch(c,col,12*baseScale,x1,y1,x2,y2);
-    c.strokeStyle=sel?'#fff':col; c.lineWidth=w; setDash(c,style,w); c.stroke(); c.restore();
+    if(sel){ c.strokeStyle='rgba(15,23,42,0.6)'; c.lineWidth=w+3.2*ls; c.setLineDash([]); c.stroke(); }
+    c.strokeStyle=col; c.lineWidth=w; setDash(c,style,w); c.stroke(); c.restore();
     if(sel){
       a.points.forEach(p=>drawHandle(c,p,col,ls,true));
       const rk=getAnnotRotHandle(a,ls), ct=polyCentroid(a.points);
