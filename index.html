@@ -2639,9 +2639,13 @@ function drawDraftPreview(c,s){
     else { c.beginPath(); c.moveTo(last.x,last.y); c.lineTo(cur.x,cur.y); c.stroke(); }
   } else if(state.tool==='angle'){
     if(!(state.angleMode==='4pt'&&pts.length===2)){ c.beginPath(); c.moveTo(last.x,last.y); c.lineTo(cur.x,cur.y); c.stroke(); }
-  } else if(state.tool==='perp'&&pts.length===2){
-    const tmp=computeMeasMetrics({type:'perp',points:[pts[0],pts[1],cur]});
-    if(tmp.foot){ c.beginPath(); c.moveTo(tmp.foot.x,tmp.foot.y); c.lineTo(cur.x,cur.y); c.stroke(); drawLabelPill(c,(tmp.foot.x+cur.x)/2,(tmp.foot.y+cur.y)/2-14*s,tmp.lbl,col,s,false,false); }
+} else if(state.tool==='perp'){
+    if(pts.length===1){
+      c.beginPath(); c.moveTo(pts[0].x,pts[0].y); c.lineTo(cur.x,cur.y); c.stroke();
+    } else if(pts.length===2){
+      const tmp=computeMeasMetrics({type:'perp',points:[pts[0],pts[1],cur]});
+      if(tmp.foot){ c.beginPath(); c.moveTo(tmp.foot.x,tmp.foot.y); c.lineTo(cur.x,cur.y); c.stroke(); drawLabelPill(c,(tmp.foot.x+cur.x)/2,(tmp.foot.y+cur.y)/2-14*s,tmp.lbl,col,s,false,false); }
+    }
   } else if(state.tool==='polygon'||state.tool==='path'||state.tool==='annot_poly'||state.tool==='perspective'){
     c.beginPath(); c.moveTo(last.x,last.y); c.lineTo(cur.x,cur.y);
     if((state.tool==='polygon'||state.tool==='annot_poly'||state.tool==='perspective')&&pts.length>=2){ c.lineTo(pts[0].x,pts[0].y); }
@@ -4688,19 +4692,28 @@ function bindEvents(){
   window.addEventListener('beforeunload',e=>{ if(state.isDirty&&state.image){ e.preventDefault(); e.returnValue=''; } });
 
   const fi=$('file-input'), pi=$('proj-input');
-  $('btn-open-file').onclick=()=>fi.click();
+  $('btn-open-file').onclick=()=>{
+    if(state.image){
+      askConfirm('Replace current image?','Current image and unsaved work will be replaced. Continue?',()=>fi.click());
+    } else fi.click();
+  };
   $('btn-empty-upload').onclick=()=>fi.click();
   fi.onchange=e=>{ if(e.target.files[0]) loadFile(e.target.files[0],e.target.files[0].name); e.target.value=''; };
-  $('btn-proj-load').onclick=()=>pi.click();
+  $('btn-proj-load').onclick=()=>{
+    if(state.image){
+      askConfirm('Replace current project?','Current image and unsaved work will be replaced. Continue?',()=>pi.click());
+    } else pi.click();
+  };
   pi.onchange=e=>{
     const f=e.target.files[0]; if(!f) return;
+    e.target.value='';
     const tok=++asyncOpToken;
     const r=new FileReader();
     r.onload=ev=>{
       if(tok!==asyncOpToken) return;
       try{ loadProjectData(JSON.parse(ev.target.result),tok); }catch(_){ toast('Corrupt .json file','error'); }
     };
-    r.readAsText(f); e.target.value='';
+    r.readAsText(f);
   };
   $('btn-proj-save').onclick=saveProject;
   $('btn-new-img').onclick=()=>{
@@ -4712,14 +4725,22 @@ function bindEvents(){
       clearAutoDraft(); $('empty-state').classList.remove('hidden'); syncAllUI(); render();
     });
   };
+  const loadFileSafe=(file,label)=>{
+    if(!file||!file.type.startsWith('image/')){ toast('Please select a valid image file','error'); return; }
+    if(state.image){
+      askConfirm('Replace current image?','Current image and unsaved work will be replaced. Continue?',()=>loadFile(file,label));
+      return;
+    }
+    loadFile(file,label);
+  };
   window.addEventListener('paste',e=>{
     const cd=e.clipboardData; if(!cd) return;
-    if(cd.items) for(const it of cd.items) if(it.type.startsWith('image/')){ loadFile(it.getAsFile(),'Pasted image'); e.preventDefault(); return; }
-    if(cd.files) for(const f of cd.files) if(f.type.startsWith('image/')){ loadFile(f,'Pasted image'); e.preventDefault(); return; }
+    if(cd.items) for(const it of cd.items) if(it.type.startsWith('image/')){ loadFileSafe(it.getAsFile(),'Pasted image'); e.preventDefault(); return; }
+    if(cd.files) for(const f of cd.files) if(f.type.startsWith('image/')){ loadFileSafe(f,'Pasted image'); e.preventDefault(); return; }
   });
   stage.addEventListener('dragover',e=>{ e.preventDefault(); $('drag-overlay').classList.remove('hidden'); });
   stage.addEventListener('dragleave',e=>{ if(!stage.contains(e.relatedTarget)) $('drag-overlay').classList.add('hidden'); });
-  stage.addEventListener('drop',e=>{ e.preventDefault(); $('drag-overlay').classList.add('hidden'); if(e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0],e.dataTransfer.files[0].name); });
+  stage.addEventListener('drop',e=>{ e.preventDefault(); $('drag-overlay').classList.add('hidden'); if(e.dataTransfer.files[0]) loadFileSafe(e.dataTransfer.files[0],e.dataTransfer.files[0].name); });
 
   $('btn-open-empty-canvas').onclick=()=>$('modal-empty-canvas').classList.remove('hidden');
   $('ec-cancel').onclick=()=>$('modal-empty-canvas').classList.add('hidden');
