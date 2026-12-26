@@ -2426,7 +2426,7 @@ function drawAnnot(c,a,baseScale,interactive,sel){
     }
   } else if(a.type==='marker'){
     const r=6*ls;
-    c.save(); c.fillStyle=col; c.strokeStyle=sel?'#fff':'#0f172a'; c.lineWidth=1.8*ls;
+    c.save(); c.fillStyle=col; c.strokeStyle='#0f172a'; c.lineWidth=1.8*ls;
     c.beginPath(); c.arc(a.p1.x,a.p1.y,r,0,Math.PI*2); c.fill(); c.stroke(); c.restore();
     if(sel) drawHandle(c,a.p1,col,ls,true);
   } else if(a.type==='rect'||a.type==='ellipse'){
@@ -2595,7 +2595,11 @@ function drawDraftPoints(c,s){
   pts.forEach((p,i)=>{
     drawHandle(c,p,col,s,true);
     if(state.tool==='perspective'||state.tool==='diameter'&&state.diaMode==='fit'||state.tool==='arc'&&state.arcMode==='fit'||state.tool==='distance'&&state.distMode==='fit'){
-      c.save(); c.fillStyle='#fff'; c.font=`700 ${11*s}px monospace`; c.fillText(String(i+1),p.x+7*s,p.y-7*s); c.restore();
+      c.save(); c.font=`700 ${11*s}px monospace`;
+      c.lineWidth=3*s; c.strokeStyle='rgba(15,23,42,.85)';
+      c.strokeText(String(i+1),p.x+7*s,p.y-7*s);
+      c.fillStyle='#fff'; c.fillText(String(i+1),p.x+7*s,p.y-7*s);
+      c.restore();
     }
   });
 }
