@@ -2153,14 +2153,22 @@ function drawLabelPill(c,x,y,text,color,s,sel,interactive,outBounds){
   if(interactive&&outBounds){ outBounds.x=x-w/2; outBounds.y=y-h/2; outBounds.w=w; outBounds.h=h; }
 }
 function drawArrowLine(c,from,to,color,w,style){
-  const a=Math.atan2(to.y-from.y,to.x-from.x), hd=Math.max(9,w*4.5);
-  c.save(); c.strokeStyle=color; c.fillStyle=color; c.lineWidth=w; setDash(c,style,w);
-  c.beginPath(); c.moveTo(from.x,from.y); c.lineTo(to.x,to.y); c.stroke(); c.setLineDash([]);
+  const dx=to.x-from.x, dy=to.y-from.y, len=Math.hypot(dx,dy);
+  const a=Math.atan2(dy,dx), hd=Math.max(9,w*4.5);
+  const pullBack=hd*Math.cos(0.42)*0.9; // endet knapp innerhalb der Pfeilbasis
+  c.save(); c.strokeStyle=color; c.fillStyle=color; c.lineWidth=w;
+  if(len>pullBack){
+    setDash(c,style,w);
+    c.beginPath(); c.moveTo(from.x,from.y);
+    c.lineTo(to.x-Math.cos(a)*pullBack,to.y-Math.sin(a)*pullBack);
+    c.stroke(); c.setLineDash([]);
+  }
   c.beginPath(); c.moveTo(to.x,to.y);
   c.lineTo(to.x-hd*Math.cos(a-0.42),to.y-hd*Math.sin(a-0.42));
   c.lineTo(to.x-hd*Math.cos(a+0.42),to.y-hd*Math.sin(a+0.42));
   c.closePath(); c.fill(); c.restore();
 }
+
 function drawDistShape(c,p1,p2,color,lbl,s,isRef,interactive,sel,measObj){
   const ang=Math.atan2(p2.y-p1.y,p2.x-p1.x), cap=9*s;
   c.save(); c.strokeStyle=color; c.lineWidth=(sel?3.4:2.2)*s;
